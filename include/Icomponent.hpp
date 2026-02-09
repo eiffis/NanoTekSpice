@@ -33,6 +33,9 @@ namespace nts {
             virtual void simulate(size_t tick) = 0;
             virtual TriState compute(size_t pin) = 0;
             virtual void setLink(size_t pin, IComponent &other, size_t otherPin) = 0;
+            virtual std::string getName() const = 0;
+            virtual std::string getType() const = 0;
+            virtual size_t getLastTick() const = 0;
     };
 
     typedef struct pin_s{
@@ -44,9 +47,9 @@ namespace nts {
     class AComponent : public IComponent {
         public:
             virtual ~AComponent() = default;
-            std::string getType() const { return type; }
-            std::string getName() const { return name; }
-            size_t getLastTick() const { return _lastTick; }
+            std::string getType() const override { return type; }
+            std::string getName() const override { return name; }
+            size_t getLastTick() const override { return _lastTick; }
             
             TriState getState(size_t pin) { return pinTab.at(GETPIN(pin)).value; }
             void setLink(size_t pin, IComponent &other, size_t otherPin) override {(void)(pin);(void)(other);(void)(otherPin);};
