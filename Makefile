@@ -23,7 +23,37 @@ SRC += src/shell/commands/inputValue.cpp
 SRC += src/shell/commands/loop.cpp
 SRC += src/shell/commands/simulate.cpp
 
+## Gate
+SRC += src/Gate/nor.cpp
 
+## Component Clock
+SRC += src/Component/Clock/ClockCompute.cpp
+SRC += src/Component/Clock/ClockSimulate.cpp
+SRC += src/Component/Clock/Constructor.cpp
+
+## Component False
+SRC += src/Component/False/Constructor.cpp
+SRC += src/Component/False/FalseCompute.cpp
+SRC += src/Component/False/FalseSimulate.cpp
+
+## Component Input
+SRC += src/Component/Input/Constructor.cpp
+SRC += src/Component/Input/InputCompute.cpp
+SRC += src/Component/Input/InputSimulate.cpp
+
+## Component Output
+SRC += src/Component/Output/Constructor.cpp
+SRC += src/Component/Output/OutputCompute.cpp
+SRC += src/Component/Output/OutputSimulate.cpp
+
+## Component True
+SRC += src/Component/True/Constructor.cpp
+SRC += src/Component/True/TrueCompute.cpp
+SRC += src/Component/True/TrueSimulate.cpp
+
+## Component Utils
+SRC += src/Component/utils/getLastTick.cpp
+SRC += src/Component/utils/getType.cpp
 ##Factory
 #SRC += src/factory/getComponent.cpp
 
