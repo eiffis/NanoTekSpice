@@ -1,0 +1,49 @@
+#pragma once
+
+#include <vector>
+#include <string>
+#include <memory>
+#include <map>
+#include <functional>
+#include "logger.hpp"
+#include "nano.hpp"
+
+namespace nts {
+    class AComponent;
+
+    class IComponent {
+        public:
+            virtual ~IComponent() = default;
+            virtual void simulate(size_t tick) = 0;
+            virtual TriState compute(size_t pin) = 0;
+            virtual void setLink(size_t pin, AComponent &other, size_t otherPin) = 0;
+    };
+
+
+    typedef struct pin_s{
+        PinState pinState;
+        TriState value = TriState::UNDEFINED;
+        std::pair<std::optional<std::reference_wrapper<AComponent>>, size_t> ExternConnection;
+    } pin_t;
+
+    class AComponent : public IComponent {
+        public:
+            virtual ~AComponent() = default;
+            std::string getType() const { return type; }
+            std::string getName() const { return name; }
+            size_t getLastTick() const { return _lastTick; }
+            
+            TriState getState(size_t pin) { return pinTab.at(GETPIN(pin)).value; }
+            void setLink(size_t pin, AComponent &other, size_t otherPin) override {(void)(pin);(void)(other);(void)(otherPin);};
+            void setPin(size_t pin, TriState value){pinTab[GETPIN(pin)].value = value;};
+    
+        protected:
+            std::string name;
+            std::string type;
+            size_t _lastTick = 0;
+            std::vector<pin_t> pinTab;
+    
+            std::vector<std::unique_ptr<AComponent>> subComponents;
+            std::map<size_t, std::pair<AComponent*, size_t>> InternConnection;
+    };
+}
