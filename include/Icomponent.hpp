@@ -36,6 +36,8 @@ namespace nts {
             virtual std::string getName() const = 0;
             virtual std::string getType() const = 0;
             virtual size_t getLastTick() const = 0;
+            virtual std::vector<std::unique_ptr<IComponent>> getSubComponent() const = 0;
+            virtual TriState getPinValue(int pinIndex) const = 0;
     };
 
     typedef struct pin_s{
@@ -49,6 +51,16 @@ namespace nts {
             virtual ~AComponent() = default;
             std::string getType() const override { return type; }
             std::string getName() const override { return name; }
+            std::vector<std::unique_ptr<IComponent>> getSubComponent() const override {
+                return subComponents;
+            }
+            TriState getPinValue(int pinIndex) const override {
+                if (pinIndex >= pinTab.size()){
+                    std::cout << "Out of bounds" << std::endl;
+                    exit;
+                }
+                return pinTab[pinIndex].value;
+            }
             size_t getLastTick() const override { return _lastTick; }
             
             TriState getState(size_t pin) { return pinTab.at(GETPIN(pin)).value; }
@@ -61,7 +73,7 @@ namespace nts {
             size_t _lastTick = 0;
             std::vector<pin_t> pinTab;
     
-            std::vector<std::unique_ptr<AComponent>> subComponents;
-            std::map<size_t, std::pair<AComponent*, size_t>> InternConnection;
+            std::vector<std::unique_ptr<IComponent>> subComponents;
+            std::map<size_t, std::pair<IComponent*, size_t>> InternConnection;
     };
 }
