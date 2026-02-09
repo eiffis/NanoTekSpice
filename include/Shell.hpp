@@ -13,7 +13,8 @@ class Shell {
 
     private:
         std::map<std::string, std::function<void()>> CommandName;
-        void display(nts::Nano &component);
+        nts::Nano _system;
+        void display();
         void loop();
         void inputValue();
         void simulate();
