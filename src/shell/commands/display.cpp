@@ -1,6 +1,9 @@
 #include "Shell.hpp"
+#include "nano.hpp"
 
-void Shell::display(void)
-{
-    std::cout << "Commande display" << std::endl;
+void Shell::display()
+{    
+    std::cout << "tick: " << _system.getTick() << std::endl;
+    std::cout << "input(s): " << std::endl;
+
 }
