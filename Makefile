@@ -12,6 +12,18 @@ SRC = src/main.cpp
 SRC += src/logger/logger.cpp
 
 
+## Shell
+SRC += src/shell/constructor.cpp
+SRC += src/shell/executeCommand.cpp
+SRC += src/shell/run.cpp
+SRC += src/shell/commands/display.cpp
+SRC += src/shell/commands/exit.cpp
+SRC += src/shell/commands/helper.cpp
+SRC += src/shell/commands/inputValue.cpp
+SRC += src/shell/commands/loop.cpp
+SRC += src/shell/commands/simulate.cpp
+
+
 SRC_EXCLUDE_MAIN	=	$(filter-out main.c, $(SRC))
 
 OBJ = $(SRC:.cpp=.o)

@@ -19,7 +19,7 @@ namespace nts {
             virtual ~IComponent() = default;
             virtual void simulate(size_t tick) = 0;
             virtual TriState compute(size_t pin) = 0;
-            virtual void setLink(size_t pin, AComponent &other, size_t otherPin) = 0;
+            virtual void setLink(size_t pin, IComponent &other, size_t otherPin) = 0;
     };
 
 
@@ -37,7 +37,7 @@ namespace nts {
             size_t getLastTick() const { return _lastTick; }
             
             TriState getState(size_t pin) { return pinTab.at(GETPIN(pin)).value; }
-            void setLink(size_t pin, AComponent &other, size_t otherPin) override {(void)(pin);(void)(other);(void)(otherPin);};
+            void setLink(size_t pin, IComponent &other, size_t otherPin) override {(void)(pin);(void)(other);(void)(otherPin);};
             void setPin(size_t pin, TriState value){pinTab[GETPIN(pin)].value = value;};
     
         protected:

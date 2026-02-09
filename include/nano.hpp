@@ -27,7 +27,13 @@ namespace nts {
     class Nano
     {
         public:
-            Nano(std::unique_ptr<IComponent> component) : TheComponent(std::move(component)) {}
+            Nano() = default; 
+            IComponent &getComponent() const {
+                return *TheComponent;
+            }
+            size_t getTick() const {
+                return tick;
+            }
         private:
             std::unique_ptr<IComponent> TheComponent;
             size_t tick;
