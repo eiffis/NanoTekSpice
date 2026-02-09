@@ -6,11 +6,13 @@ CXXFLAGS = -Wall -Wextra -std=c++20 -g
 LIBS = -lcriterion --coverage
 
 INC = -I include
+INC += -I include/Component
 
 SRC = src/main.cpp
 
 SRC += src/logger/logger.cpp
 
+SRC += src/factory/getComponent.cpp
 
 SRC_EXCLUDE_MAIN	=	$(filter-out main.c, $(SRC))
 
