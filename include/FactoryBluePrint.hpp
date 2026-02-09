@@ -53,7 +53,7 @@ class BluePrintParser {
 
         bool checkState(const std::string &line);
 
-        void parseNone([[maibe_unused]]const std::string& line, [[maibe_unused]]BluePrint& bp);
+        void parseNone(__attribute_maybe_unused__ const std::string& line, __attribute_maybe_unused__ BluePrint& bp);
         void parseChipset(const std::string& line, BluePrint& bp);
         void parseLink(const std::string& line, BluePrint& bp);
         void parseVisiblePin(const std::string& line, BluePrint& bp);

@@ -12,8 +12,6 @@ SRC = src/main.cpp
 
 SRC += src/logger/logger.cpp
 
-SRC += src/factory/getComponent.cpp
-
 ## Shell
 SRC += src/shell/constructor.cpp
 SRC += src/shell/executeCommand.cpp
@@ -25,6 +23,9 @@ SRC += src/shell/commands/inputValue.cpp
 SRC += src/shell/commands/loop.cpp
 SRC += src/shell/commands/simulate.cpp
 
+
+##Factory
+#SRC += src/factory/getComponent.cpp
 
 SRC_EXCLUDE_MAIN	=	$(filter-out main.c, $(SRC))
 
