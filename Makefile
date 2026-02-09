@@ -1,9 +1,8 @@
 TARGET = nanotekspice
 
 CXX = clang++
+TXX = g++
 CXXFLAGS = -Wall -Wextra -std=c++20 -g
-
-LIBS = -lcriterion --coverage
 
 INC = -I include
 INC += -I include/Component
@@ -27,7 +26,7 @@ SRC += src/shell/commands/simulate.cpp
 ##Factory
 #SRC += src/factory/getComponent.cpp
 
-SRC_EXCLUDE_MAIN	=	$(filter-out main.c, $(SRC))
+SRC_EXCLUDE_MAIN	=	$(filter-out src/main.cpp, $(SRC))
 
 OBJ = $(SRC:.cpp=.o)
 
@@ -38,7 +37,7 @@ all: $(TARGET)
 	$(CXX) $(CXXFLAGS) $(INC) -c $< -o $@
 
 $(TARGET): $(OBJ)
-	$(CXX) $(CXXFLAGS) $(OBJ) -o $(TARGET) $(LIBS)
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(TARGET) 
 
 clean:
 	@ $(RM) $(OBJ)
@@ -46,7 +45,12 @@ clean:
 
 fclean: clean
 	@ $(RM) $(TARGET)
-	@ $(LOG_TIME) "$(C_YELLOW) RM $(C_PURPLE) $(TARGET) $(C_RESET)"
+	@ $(RM) $(TEST_TARGET)
+	@ $(LOG_TIME) "$(C_YELLOW) RM $(C_PURPLE) $(TARGET) & $(TEST_TARGET) $(C_RESET)"
+	rm -f *.gcno *.gcda
+	rm -f tests/*.o
+	rm -f unit_tests
+
 
 
 .NOTPARALLEL: re
@@ -54,11 +58,19 @@ re:	fclean all
 
 .PHONY: all clean fclean re
 
-tests_run: all
-	gcc -o unit_test $(SRC_EXCLUDE_MAIN) tests/tests.c $(LFLAGS) $(CFLAGS)
-	./unit_test
-	gcovr --exclude tests/tests.cpp
+TEST_TARGET = unit_tests
+SRC_TESTS = $(wildcard tests/*.cpp)
+SRC_NO_MAIN = $(filter-out src/main.cpp, $(SRC))
+OBJ_TESTS = $(SRC_NO_MAIN:.cpp=.o) $(SRC_TESTS:.cpp=.o)
+LIBS_TESTS = -lcriterion --coverage
 
+tests: CXXFLAGS += --coverage
+tests: $(OBJ_TESTS)
+	$(TXX) $(CXXFLAGS) $(INC) $(OBJ_TESTS) -o $(TEST_TARGET) $(LIBS_TESTS)
+	gcovr --exclude tests
+
+tests_run: tests
+	./$(TEST_TARGET)
 
 PREFIX ?=
 BINDIR ?= $(PREFIX)/bin
