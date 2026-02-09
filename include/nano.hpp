@@ -6,19 +6,9 @@
 #include <map>
 #include <functional>
 #include "logger.hpp"
+#include "Icomponent.hpp"
 
 #define GETPIN(x) (x - 1)
-
-enum class TriState{
-    TRUE = 1,
-    FALSE = 0,
-    UNDEFINED = -1
-};
-
-enum class PinState{
-    IN,
-    OUT
-};
 
 namespace nts {
 

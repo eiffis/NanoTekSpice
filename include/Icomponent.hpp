@@ -11,6 +11,19 @@
 #include "logger.hpp"
 #include "nano.hpp"
 
+#define GETPIN(x) (x - 1)
+
+enum class TriState{
+    TRUE = 1,
+    FALSE = 0,
+    UNDEFINED = -1
+};
+
+enum class PinState{
+    IN,
+    OUT
+};
+
 namespace nts {
     class AComponent;
 
@@ -21,7 +34,6 @@ namespace nts {
             virtual TriState compute(size_t pin) = 0;
             virtual void setLink(size_t pin, IComponent &other, size_t otherPin) = 0;
     };
-
 
     typedef struct pin_s{
         PinState pinState;

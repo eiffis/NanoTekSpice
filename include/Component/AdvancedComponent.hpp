@@ -1,4 +1,5 @@
 #include "nano.hpp"
+#include "Icomponent.hpp"
 
 class AdvancedComponent final : public nts::AComponent 
 {
