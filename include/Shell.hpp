@@ -4,6 +4,7 @@
 #include <vector>
 #include <functional>
 #include <map>
+#include "nano.hpp"
 
 class Shell {
     public:
@@ -12,11 +13,12 @@ class Shell {
 
     private:
         std::map<std::string, std::function<void()>> CommandName;
-        void display();
+        void display(nts::Nano &component);
         void loop();
         void inputValue();
         void simulate();
         void exit();
         void helper();
         void executeCommand(std::string &commmand);
+        std::string _component;
 };

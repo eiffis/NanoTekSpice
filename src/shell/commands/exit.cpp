@@ -3,5 +3,5 @@
 
 void Shell::exit()
 {
-    std::cout << "Commande exit" << std::endl;
+    std::exit(EXIT_SUCCESS);
 }
