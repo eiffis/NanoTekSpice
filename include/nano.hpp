@@ -27,9 +27,9 @@ namespace nts {
     class Nano
     {
         public:
-            Nano(std::shared_ptr<IComponent> component) : TheComponent(std::move(component)) {}
+            Nano(std::unique_ptr<IComponent> component) : TheComponent(std::move(component)) {}
         private:
-            std::shared_ptr<IComponent> TheComponent;
+            std::unique_ptr<IComponent> TheComponent;
             size_t tick;
     };
 }

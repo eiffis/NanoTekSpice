@@ -1,7 +1,7 @@
 TARGET = nanotekspice
 
 CXX = clang++
-CXXFLAGS = -Wall -Wextra -std=c++17 -g
+CXXFLAGS = -Wall -Wextra -std=c++20 -g
 
 LIBS = -lcriterion --coverage
 

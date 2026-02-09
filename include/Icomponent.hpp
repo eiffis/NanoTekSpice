@@ -5,6 +5,9 @@
 #include <memory>
 #include <map>
 #include <functional>
+#include <optional>
+#include <utility>
+
 #include "logger.hpp"
 #include "nano.hpp"
 
