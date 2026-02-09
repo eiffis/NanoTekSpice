@@ -3,3 +3,4 @@ a.out
 nanotekspice
 .vscode
 .*
+*.gn

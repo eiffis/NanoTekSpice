@@ -1,13 +1,27 @@
 #include "Gate.hpp"
+#include "Icomponent.hpp"
 
 Gate::Nor::Nor()
 {
     this->type = "Nor";
     this->pinTab.reserve(3);
-    this->pinTab.push_back(nts::pin_t{PinState::IN});
-    this->pinTab.push_back(nts::pin_t{PinState::IN});
-    this->pinTab.push_back(nts::pin_t{PinState::OUT, {1, 2} , TriState::UNDEFINED});
+    this->pinTab.push_back(nts::pin_t{
+        PinState::IN,
+        TriState::UNDEFINED,
+        {std::nullopt, 0}
+    });
+    this->pinTab.push_back(nts::pin_t{
+        PinState::IN,
+        TriState::UNDEFINED,
+        {std::nullopt, 0}
+    });
+    this->pinTab.push_back(nts::pin_t{
+        PinState::OUT,
+        TriState::UNDEFINED,
+        {std::nullopt, 0}
+    });
 }
+
 TriState Gate::Nor::GetNor(TriState input1, TriState input2) {
     if (input1 == TriState::FALSE && input2 == TriState::FALSE)
         return TriState::TRUE;
@@ -16,13 +30,15 @@ TriState Gate::Nor::GetNor(TriState input1, TriState input2) {
     return TriState::FALSE;
 }
 
-void Gate::Nor::simulate([[maybe_unused]]size_t tick)
+void Gate::Nor::simulate(size_t tick)
 {
-    for (nts::pin_t &pin : this->pinTab){
-        if (pin.pinState == PinState::OUT){
-            pin.value = this->GetNor(this->pinTab[GETPIN(pin.pinIn[0])].value, this->pinTab[GETPIN(pin.pinIn[1])].value);
-        }
-    }
+    this->_lastTick = tick;
+
+    TriState in1 = this->pinTab[GETPIN(1)].value;
+    TriState in2 = this->pinTab[GETPIN(2)].value;
+    TriState result = this->GetNor(in1, in2);
+
+    this->pinTab[GETPIN(3)].value = result;
 }
 
 TriState Gate::Nor::compute(size_t pin)

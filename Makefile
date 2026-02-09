@@ -50,9 +50,6 @@ SRC += src/Component/True/Constructor.cpp
 SRC += src/Component/True/TrueCompute.cpp
 SRC += src/Component/True/TrueSimulate.cpp
 
-## Component Utils
-SRC += src/Component/utils/getLastTick.cpp
-SRC += src/Component/utils/getType.cpp
 ##Factory
 #SRC += src/factory/getComponent.cpp
 
@@ -71,13 +68,14 @@ $(TARGET): $(OBJ)
 
 clean:
 	@ $(RM) $(OBJ)
+	@ find . -name "*.gcno" -delete
+	@ find . -name "*.gcda" -delete
 	@ $(LOG_TIME) "$(C_YELLOW) RM $(C_PURPLE) $(OBJ) $(C_RESET)"
 
 fclean: clean
 	@ $(RM) $(TARGET)
 	@ $(RM) $(TEST_TARGET)
 	@ $(LOG_TIME) "$(C_YELLOW) RM $(C_PURPLE) $(TARGET) & $(TEST_TARGET) $(C_RESET)"
-	rm -f *.gcno *.gcda
 	rm -f tests/*.o
 	rm -f unit_tests
 
@@ -86,18 +84,16 @@ fclean: clean
 .NOTPARALLEL: re
 re:	fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re tests tests_run
 
 TEST_TARGET = unit_tests
 SRC_TESTS = $(wildcard tests/*.cpp)
 SRC_NO_MAIN = $(filter-out src/main.cpp, $(SRC))
-OBJ_TESTS = $(SRC_NO_MAIN:.cpp=.o) $(SRC_TESTS:.cpp=.o)
 LIBS_TESTS = -lcriterion --coverage
 
-tests: CXXFLAGS += --coverage
-tests: $(OBJ_TESTS)
-	$(TXX) $(CXXFLAGS) $(INC) $(OBJ_TESTS) -o $(TEST_TARGET) $(LIBS_TESTS)
-	gcovr --exclude tests
+tests: fclean
+	$(TXX) $(CXXFLAGS) $(INC) $(SRC_NO_MAIN) -o $(TEST_TARGET) $(LIBS_TESTS)
+	gcovr --exclude ./tests
 
 tests_run: tests
 	./$(TEST_TARGET)
