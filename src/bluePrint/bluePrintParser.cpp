@@ -40,7 +40,7 @@ bool BluePrintParser::checkState(const std::string& line)
     return false;
 }
 
-void BluePrintParser::parseNone(const std::string& line, BluePrint& bp)
+void BluePrintParser::parseNone(__attribute_maybe_unused__ const std::string& line,__attribute_maybe_unused__ BluePrint& bp)
 {
     Log::Logger::warning("Text find before the chipset");
 }

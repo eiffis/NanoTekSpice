@@ -18,3 +18,19 @@ int main(__attribute_maybe_unused__ int ac, __attribute_maybe_unused__ char **av
     
     return 0;    
 }
+
+
+//int main(__attribute_maybe_unused__ int ac, __attribute_maybe_unused__ char **av)
+//{
+//    ComponentF::FactoryCircuit f;
+//    try
+//    {
+//        f.loadFromFile("./src/BluePrintNTS/and.nts");
+//    }
+//    catch(const std::exception& e)
+//    {
+//        std::cerr << e.what() << '\n';
+//    }
+//    
+//    
+//}

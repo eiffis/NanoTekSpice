@@ -1,6 +1,9 @@
-#include "Icomponent.hpp"
+#pragma once
+//#include "Icomponent.hpp"
 #include <map>
+#include <string>
 #include <functional>
+
 
 struct PinRef {
     std::string componentName = "self";
@@ -11,6 +14,8 @@ struct Connection {
     PinRef from;
     PinRef to;
 };
+
+enum class PinState;
 
 class BluePrint{
     public:

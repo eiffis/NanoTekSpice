@@ -1,7 +1,8 @@
+#pragma once
+
 #include <map>
 #include <functional>
 
-#include "Icomponent.hpp"
 #include "bluePrint.hpp"
 
 class BluePrintRegistry
@@ -43,7 +44,7 @@ class BluePrintParser {
         }
 
         
-        void parseDirectory(const std::string& path, BluePrintRegistry& registry);
+        //void parseDirectory(const std::string& path, BluePrintRegistry& registry);
         void parseFile(const std::string& path, BluePrintRegistry& registry);
         std::string cleanLine(const std::string &line);
 

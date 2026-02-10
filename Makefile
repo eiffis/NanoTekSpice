@@ -52,6 +52,8 @@ SRC += src/Component/True/TrueSimulate.cpp
 
 ##Factory
 SRC += src/factory/getComponent.cpp
+SRC += src/factory/circuit/circuit.cpp
+SRC += src/bluePrint/bluePrintParser.cpp
 
 SRC_EXCLUDE_MAIN	=	$(filter-out src/main.cpp, $(SRC))
 

@@ -7,7 +7,7 @@
 
 Test(Factory, create_input_check_dynamic_cast) {
     ComponentF::FactoryComponent factory;
-    std::unique_ptr<nts::AComponent> component = factory.GetComponent("input", "input_test");
+    std::unique_ptr<nts::IComponent> component = factory.GetComponent("input", "input_test");
 
     cr_assert_not_null(component.get(), "ERROR");
     cr_assert_str_eq(component->getName().c_str(), "input_test", "ERROR");
@@ -21,6 +21,6 @@ Test(Factory, create_input_check_dynamic_cast) {
 
 Test(Factory, create_unknown_component) {
     ComponentF::FactoryComponent factory;
-    std::unique_ptr<nts::AComponent> component = factory.GetComponent("Null", "NULL");
+    std::unique_ptr<nts::IComponent> component = factory.GetComponent("Null", "NULL");
     cr_assert_null(component.get(), "ERROR not null");
 }

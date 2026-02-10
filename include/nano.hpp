@@ -6,11 +6,10 @@
 #include <map>
 #include <functional>
 #include "logger.hpp"
+#include "FactoryComponent.hpp"
 #include "Icomponent.hpp"
 
 namespace nts {
-
-    class IComponent;
 
     class Nano
     {
@@ -28,5 +27,8 @@ namespace nts {
         private:
             std::unique_ptr<IComponent> TheComponent;
             size_t tick;
+
+            ComponentF::FactoryCircuit FCircuit;
+            ComponentF::FactoryComponent FComponent;
     };
 }

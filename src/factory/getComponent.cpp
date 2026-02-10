@@ -10,7 +10,6 @@
 #include <functional>
 
 ComponentF::FactoryComponent::FactoryComponent()
-    :   ACFactory(*this)
 {
     CompRegistry["input"] = []() {
         return std::make_unique<Input>();
@@ -32,7 +31,7 @@ ComponentF::FactoryComponent::FactoryComponent()
     };
 }
 
-std::unique_ptr<nts::AComponent> ComponentF::FactoryComponent::GetComponent(std::string type, std::string name)
+std::unique_ptr<nts::IComponent> ComponentF::FactoryComponent::GetComponent(std::string type, std::string name)
 {
     auto Comp = CompRegistry.find(type);
 
@@ -40,11 +39,5 @@ std::unique_ptr<nts::AComponent> ComponentF::FactoryComponent::GetComponent(std:
         Log::Logger::debug("Type: " + type + ": load sucess");
         return Comp->second();
     }
-    auto component = this->ACFactory.create(type, name);
-    if (component != nullptr){
-        Log::Logger::debug("Type: " + type + ": load sucess");
-        return component;
-    }
-    Log::Logger::error("Type: " + type + ": load failed");
     return nullptr;
 }

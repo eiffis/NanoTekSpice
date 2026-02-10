@@ -1,3 +1,5 @@
+#pragma once
+
 #include "nano.hpp"
 #include "Icomponent.hpp"
 
