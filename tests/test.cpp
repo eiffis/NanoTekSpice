@@ -16,7 +16,7 @@ Test(Factory, create_input_check_dynamic_cast) {
     cr_assert_not_null(inputPtr, "ERROR");
 
     Clock* clockPtr = dynamic_cast<Clock*>(component.get());
-    cr_assert_null(clockPtr, "ERROR");
+    cr_assert_null(clockPtr, "clock error");
 }
 
 Test(Factory, create_unknown_component) {
