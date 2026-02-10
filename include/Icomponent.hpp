@@ -38,12 +38,13 @@ namespace nts {
             virtual size_t getLastTick() const = 0;
             virtual const std::vector<std::unique_ptr<IComponent>> &getSubComponent() const = 0;
             virtual TriState getPinValue(size_t pinIndex) const = 0;
+            virtual std::vector<pin_t> getPinTab() const = 0;
     };
 
     typedef struct pin_s{
         PinState pinState;
         TriState value = TriState::UNDEFINED;
-        std::pair<std::optional<std::reference_wrapper<AComponent>>, size_t> ExternConnection;
+        std::pair<std::optional<std::reference_wrapper<IComponent>>, size_t> ExternConnection;
     } pin_t;
 
     class AComponent : public IComponent {
@@ -64,7 +65,16 @@ namespace nts {
             size_t getLastTick() const override { return _lastTick; }
             
             TriState getState(size_t pin) { return pinTab.at(GETPIN(pin)).value; }
-            void setLink(size_t pin, IComponent &other, size_t otherPin) override {(void)(pin);(void)(other);(void)(otherPin);};
+            std::vector<pin_t> getPinTab() const override {
+                return pinTab;
+            }
+            void setLink(size_t pin, IComponent &other, size_t otherPin) override {
+                if (GETPIN(pin) >= pinTab.size()){
+                    std::cout << "Out of bounds." << std::endl;
+                    return;
+                }
+                pinTab[GETPIN(pin)].ExternConnection = std::make_pair(std::ref(other), otherPin);
+            }
             void setPin(size_t pin, TriState value){pinTab[GETPIN(pin)].value = value;};
     
         protected:
