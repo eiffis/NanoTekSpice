@@ -47,15 +47,58 @@ void BluePrintParser::parseNone(const std::string& line, BluePrint& bp)
 
 void BluePrintParser::parseChipset(const std::string& line, BluePrint& bp)
 {
+    if (line.empty())
+        return;
+    std::istringstream iss(line);
+    std::string type;
+    std::string name;
 
+    if (iss >> type >> name) {
+        bp.subComponents[name] = type;
+    }
 }
 
 void BluePrintParser::parseLink(const std::string& line, BluePrint& bp)
 {
+    if (line.empty())
+        return;
+    std::istringstream iss(line);
+    std::string strFrom;
+    std::string strTo;
+
+    auto getPinRef = [](const std::string& str) -> PinRef {
+        size_t sep = str.find(':');
+        if (sep == std::string::npos)
+            throw std::invalid_argument("Parsing error miss ':' :" + str);
+        PinRef ref;
+        ref.componentName = str.substr(0, sep);
+        ref.pin = std::stoul(str.substr(sep + 1));
+        return ref;
+    };
+
+    if (iss >> strFrom >> strTo) {
+        Connection connect;
+        
+        try {
+            connect.from = getPinRef(strFrom);
+            connect.to = getPinRef(strTo);
+            
+            bp.PinLink.push_back(connect);
+            Log::Logger::debug("Link add: " + strFrom + " -> " + strTo);
+        }
+        catch (const std::exception& e) {
+            throw std::runtime_error("Parsing error link: " + line + ": " + e.what());
+        }
+    } else {
+        throw std::runtime_error("Error parsing line: " + line);
+    }
 }
 
 void BluePrintParser::parseVisiblePin(const std::string& line, BluePrint& bp)
 {
+    if (line.empty())
+        return;
+    Log::Logger::warning("No parser for pin");
 }
 
 void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &bluePrintRegistry)
