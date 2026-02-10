@@ -24,6 +24,9 @@ namespace nts {
             size_t getTick() const {
                 return tick;
             }
+            void incrementTick() {
+                tick += 1;
+            }
         private:
             std::unique_ptr<IComponent> TheComponent;
             size_t tick;
