@@ -8,8 +8,6 @@
 #include "logger.hpp"
 #include "Icomponent.hpp"
 
-#define GETPIN(x) (x - 1)
-
 namespace nts {
 
     class IComponent;

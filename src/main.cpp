@@ -4,7 +4,7 @@
 #include "Shell.hpp"
 //#include "ParserCmd.hpp"
 
-int main(int ac, char **av)
+int main(__attribute_maybe_unused__ int ac, __attribute_maybe_unused__ char **av)
 {
     Log::Logger::SetLogLvlStr("DEBUG");
     Log::Logger::info("Start nano");

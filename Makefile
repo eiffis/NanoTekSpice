@@ -51,7 +51,7 @@ SRC += src/Component/True/TrueCompute.cpp
 SRC += src/Component/True/TrueSimulate.cpp
 
 ##Factory
-#SRC += src/factory/getComponent.cpp
+SRC += src/factory/getComponent.cpp
 
 SRC_EXCLUDE_MAIN	=	$(filter-out src/main.cpp, $(SRC))
 
@@ -87,12 +87,12 @@ re:	fclean all
 .PHONY: all clean fclean re tests tests_run
 
 TEST_TARGET = unit_tests
-SRC_TESTS = $(wildcard tests/*.cpp)
+SRC_TESTS = tests/test.cpp
 SRC_NO_MAIN = $(filter-out src/main.cpp, $(SRC))
 LIBS_TESTS = -lcriterion --coverage
 
 tests: fclean
-	$(TXX) $(CXXFLAGS) $(INC) $(SRC_NO_MAIN) -o $(TEST_TARGET) $(LIBS_TESTS)
+	$(TXX) $(SRC_TESTS) $(SRC_NO_MAIN) $(CXXFLAGS) $(INC) -o $(TEST_TARGET) $(LIBS_TESTS)
 	gcovr --exclude ./tests
 
 tests_run: tests

@@ -20,6 +20,6 @@ class BluePrint{
         std::string type;
 
         std::map<std::string, std::string> subComponents;
-        std::vector<std::pair<size_t, PinState>> ExposePin;
         std::vector<Connection> PinLink;
-};
+        std::vector<std::pair<size_t, PinState>> ExposePin;
+    };
