@@ -38,7 +38,6 @@ namespace nts {
             virtual size_t getLastTick() const = 0;
             virtual const std::vector<std::unique_ptr<IComponent>> &getSubComponent() const = 0;
             virtual TriState getPinValue(size_t pinIndex) const = 0;
-            virtual std::vector<pin_t> getPinTab() const = 0;
     };
 
     typedef struct pin_s{
@@ -65,9 +64,6 @@ namespace nts {
             size_t getLastTick() const override { return _lastTick; }
             
             TriState getState(size_t pin) { return pinTab.at(GETPIN(pin)).value; }
-            std::vector<pin_t> getPinTab() const override {
-                return pinTab;
-            }
             void setLink(size_t pin, IComponent &other, size_t otherPin) override {
                 if (GETPIN(pin) >= pinTab.size()){
                     std::cout << "Out of bounds." << std::endl;
