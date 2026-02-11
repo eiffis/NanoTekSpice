@@ -71,10 +71,14 @@ namespace nts {
                 }
                 pinTab[GETPIN(pin)].ExternConnection = std::make_pair(std::ref(other), otherPin);
             }
+
             TriState getLinkedValue(size_t pin)
             {
                 size_t linkedPin = GETPIN(pin);
-            
+                
+                if (pinTab[linkedPin].value != TriState::UNDEFINED){
+                    return pinTab[linkedPin].value;
+                }
                 if (pinTab[linkedPin].ExternConnection.first.has_value()){
                     nts::IComponent &linkedComponent = pinTab[linkedPin].ExternConnection.first.value().get();
                     size_t linkedComponentPin = pinTab[linkedPin].ExternConnection.second;
