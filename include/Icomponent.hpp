@@ -71,6 +71,17 @@ namespace nts {
                 }
                 pinTab[GETPIN(pin)].ExternConnection = std::make_pair(std::ref(other), otherPin);
             }
+            TriState getLinkedValue(size_t pin)
+            {
+                size_t linkedPin = GETPIN(pin);
+            
+                if (pinTab[linkedPin].ExternConnection.first.has_value()){
+                    nts::IComponent &linkedComponent = pinTab[linkedPin].ExternConnection.first.value().get();
+                    size_t linkedComponentPin = pinTab[linkedPin].ExternConnection.second;
+                    return linkedComponent.compute(linkedComponentPin);
+                }
+                return TriState::UNDEFINED;
+            }
             void setPin(size_t pin, TriState value){pinTab[GETPIN(pin)].value = value;};
     
         protected:
@@ -78,7 +89,7 @@ namespace nts {
             std::string type;
             size_t _lastTick = 0;
             std::vector<pin_t> pinTab;
-    
+
             std::vector<std::unique_ptr<IComponent>> subComponents;
             std::map<size_t, std::pair<IComponent*, size_t>> InternConnection;
     };
