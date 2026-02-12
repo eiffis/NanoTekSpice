@@ -64,7 +64,7 @@ namespace nts {
             size_t getLastTick() const override { return _lastTick; }
             
             TriState getState(size_t pin) { return pinTab.at(GETPIN(pin)).value; }
-            void setLink(size_t pin, IComponent &other, size_t otherPin) override {
+            void setLink(size_t pin, IComponent &other, size_t otherPin) override { /* A regarder*/
                 if (GETPIN(pin) >= pinTab.size()){
                     std::cout << "Out of bounds." << std::endl;
                     return;
@@ -79,7 +79,14 @@ namespace nts {
             size_t _lastTick = 0;
             std::vector<pin_t> pinTab;
     
+            /*Sous composant*/
             std::vector<std::unique_ptr<IComponent>> subComponents;
-            std::map<size_t, std::pair<IComponent*, size_t>> InternConnection;
+
+            /*
+            **Explication de link des sous composant entre les pin
+            **
+            **link une Pin avec la bonne pin du sous composants
+            */
+            std::map<size_t, std::pair<IComponent *, size_t>> InternConnection;
     };
 }

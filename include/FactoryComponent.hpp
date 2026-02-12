@@ -15,11 +15,10 @@ namespace ComponentF{
     {
         public:
             FactoryCircuit() = default;
-            std::unique_ptr<nts::IComponent> GetCircuit(const std::string& type, const std::string& name);
             void loadFromFile(std::string path);
+            std::unique_ptr<nts::IComponent> createCircuitFromeBluePrint(const std::string& type, const std::string& name);
 
         private:
-            std::unique_ptr<nts::IComponent> createCircuitFromeBluePrint();
             BluePrintRegistry bluePrintRegistry;
             BluePrintParser bluePrintParser;
     };
