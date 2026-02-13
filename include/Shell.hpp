@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <vector>
+#include <cstring>
 #include <functional>
 #include <map>
 #include "nano.hpp"
@@ -14,6 +15,7 @@ class Shell {
     private:
         std::map<std::string, std::function<void()>> CommandName;
         nts::Nano _system;
+        std::string _inputCommand;
         void display();
         void loop();
         void inputValue();
