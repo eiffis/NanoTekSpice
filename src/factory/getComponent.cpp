@@ -9,25 +9,25 @@
 #include <map>
 #include <functional>
 
-ComponentF::FactoryComponent::FactoryComponent()
+ComponentF::FactoryComponent::FactoryComponent(const std::string &name)
 {
-    CompRegistry["input"] = []() {
-        return std::make_unique<Input>();
+    CompRegistry["input"] = [](const std::string &name) {
+        return std::make_unique<Input>(name);
     };
-    CompRegistry["output"] = []() {
-        return std::make_unique<Output>();
+    CompRegistry["output"] = [](const std::string &name) {
+        return std::make_unique<Output>(name);
     };
-    CompRegistry["clock"] = []() {
-        return std::make_unique<Clock>();
+    CompRegistry["clock"] = [](const std::string &name) {
+        return std::make_unique<Clock>(name);
     };
-    CompRegistry["true"] = []() {
-        return std::make_unique<True>();
+    CompRegistry["true"] = [](const std::string &name) {
+        return std::make_unique<True>(name);
     };
-    CompRegistry["false"] = []() {
-        return std::make_unique<False>();
+    CompRegistry["false"] = [](const std::string &name) {
+        return std::make_unique<False>(name);
     };
-    CompRegistry["nor"] = []() {
-        return std::make_unique<Gate::Nor>();
+    CompRegistry["nor"] = [](const std::string &name) {
+        return std::make_unique<Gate::Nor>(name);
     };
 }
 
@@ -37,7 +37,7 @@ std::unique_ptr<nts::IComponent> ComponentF::FactoryComponent::GetComponent(std:
 
     if (Comp != CompRegistry.end()){
         Log::Logger::debug("Type: " + type + ": load sucess");
-        return Comp->second();
+        return Comp->second(name);
     }
     return nullptr;
 }
