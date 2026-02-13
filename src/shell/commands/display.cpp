@@ -7,7 +7,7 @@ void Shell::display()
     const std::vector<std::unique_ptr<nts::IComponent>> &subComponent = compo.getSubComponent();
 
     std::cout << "tick: " << _system.getTick() << std::endl;
-    std::cout << "input(s): "<< std::endl; // Là en gros faut parcourir toutes les pin et voir si c'est des inputs puis afficher uniquement les inputs
+    std::cout << "input(s): "<< std::endl;
     
     if (compo.getName() == "input"){
         std::cout << static_cast<int>(compo.getPinValue(0)) << std::endl;
@@ -17,7 +17,7 @@ void Shell::display()
             std::cout << subComponent[i].get()->getName() << ": " << static_cast<int>(subComponent[i].get()->getPinValue(0)) << std::endl;
         }
     }
-    std::cout << "output(s): "<< std::endl; // Là en gros faut parcourir toutes les pin et voir si c'est des outputs puis afficher uniquement les outputs
+    std::cout << "output(s): "<< std::endl;
     if (compo.getName() == "output"){
         std::cout << static_cast<int>(compo.getPinValue(0)) << std::endl;
     }
@@ -26,5 +26,4 @@ void Shell::display()
             std::cout << subComponent[i].get()->getName() << ": " << static_cast<int>(subComponent[i].get()->getPinValue(0)) << std::endl;
         }
     }
-
 }

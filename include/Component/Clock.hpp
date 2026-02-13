@@ -4,7 +4,8 @@
 #include <string>
 #include "nano.hpp"
 
-class Clock final : public nts::AComponent {
+class Clock final : public nts::AEditable
+{
     public:
         Clock();
         ~Clock() override = default;
