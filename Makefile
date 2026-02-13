@@ -55,6 +55,9 @@ SRC += src/factory/getComponent.cpp
 SRC += src/factory/circuit/circuit.cpp
 SRC += src/bluePrint/bluePrintParser.cpp
 
+## Utils
+SRC += src/utils/split.cpp
+
 SRC_EXCLUDE_MAIN	=	$(filter-out src/main.cpp, $(SRC))
 
 OBJ = $(SRC:.cpp=.o)
