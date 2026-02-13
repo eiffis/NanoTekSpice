@@ -89,7 +89,9 @@ namespace nts {
             void setPin(size_t pin, TriState value){pinTab[GETPIN(pin)].value = value;};
     
         protected:
-            std::string name;
+            AComponent(const std::string &nameComponent) :
+                name(nameComponent){};
+            const std::string name;
             std::string type;
             size_t _lastTick = 0;
             std::vector<pin_t> pinTab;

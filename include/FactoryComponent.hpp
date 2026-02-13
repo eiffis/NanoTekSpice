@@ -8,7 +8,7 @@
 
 
 namespace ComponentF{
-    using FnctAComp  = std::function<std::unique_ptr<nts::IComponent>()>;
+    using FnctAComp  = std::function<std::unique_ptr<nts::IComponent>(const std::string &name)>;
     class FactoryComponent;
     
     class FactoryCircuit
@@ -26,7 +26,8 @@ namespace ComponentF{
     class FactoryComponent
     {
         public:
-            FactoryComponent();
+            FactoryComponent(const std::string &name);
+            FactoryComponent() = default;
             std::unique_ptr<nts::IComponent> GetComponent(std::string type, std::string name);
         private:
             std::map<std::string, FnctAComp> CompRegistry;

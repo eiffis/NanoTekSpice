@@ -3,6 +3,7 @@
 #include <iostream>
 #include <vector>
 #include <cstring>
+#include "AEditable.hpp"
 #include <functional>
 #include <map>
 #include "nano.hpp"
