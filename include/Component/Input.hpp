@@ -4,7 +4,8 @@
 #include <string>
 #include "nano.hpp"
 
-class Input final : public nts::AComponent {
+class Input final : public nts::AEditable
+{
     public:
         Input();
         ~Input() override = default;
