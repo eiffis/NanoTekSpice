@@ -138,5 +138,6 @@ void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &blue
             throw std::runtime_error(path + ":" + std::to_string(countLine) + ": " + e.what());
         }
     }
+    Log::Logger::info("Load blue print of type: " + bluePrint.type);
     bluePrintRegistry.addBlueprint(bluePrint.type, bluePrint);
 }

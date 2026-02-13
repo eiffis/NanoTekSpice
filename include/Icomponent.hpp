@@ -43,6 +43,7 @@ namespace nts {
     typedef struct pin_s{
         PinState pinState;
         TriState value = TriState::UNDEFINED;
+        /*externConnection gère les interactions entre des composant Exterieur a ses enfant*/
         std::pair<std::optional<std::reference_wrapper<IComponent>>, size_t> ExternConnection;
     } pin_t;
 
@@ -96,12 +97,5 @@ namespace nts {
     
             /*Sous composant*/
             std::vector<std::unique_ptr<IComponent>> subComponents;
-
-            /*
-            **Explication de link des sous composant entre les pin
-            **
-            **link une Pin avec la bonne pin du sous composants
-            */
-            std::map<size_t, std::pair<IComponent *, size_t>> InternConnection;
     };
 }
