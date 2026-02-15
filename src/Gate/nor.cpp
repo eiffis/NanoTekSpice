@@ -1,7 +1,7 @@
 #include "Gate.hpp"
 #include "Icomponent.hpp"
 
-Gate::Nor::Nor()
+Gate::Nor::Nor(const std::string &nameComponent) : nts::AComponent(nameComponent)
 {
     this->type = "Nor";
     this->pinTab.reserve(3);

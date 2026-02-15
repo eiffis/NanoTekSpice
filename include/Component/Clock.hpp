@@ -7,7 +7,7 @@
 class Clock final : public nts::AEditable
 {
     public:
-        Clock();
+        Clock(const std::string &nameComponent);
         ~Clock() override = default;
         TriState compute(size_t pin) override;
         void simulate(size_t tick) override;

@@ -5,7 +5,7 @@
 namespace Gate {
     class Nor final : public nts::AComponent {
         public:
-            Nor();
+            Nor(const std::string &nameComponent);
             ~Nor() override = default;
             void simulate(size_t tick) override; 
             TriState compute(size_t pin) override;

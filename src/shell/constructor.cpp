@@ -1,4 +1,6 @@
 #include "Shell.hpp"
+#define A 'a'
+#define B 'b'
 
 Shell::Shell(void)
 {
@@ -6,5 +8,5 @@ Shell::Shell(void)
     CommandName["loop"] = std::bind(&Shell::loop, this);
     CommandName["exit"] = std::bind(&Shell::exit, this);
     CommandName["simulate"] = std::bind(&Shell::simulate, this);
-    CommandName["input=value"] = std::bind(&Shell::inputValue, this);
+    CommandName["="] = std::bind(&Shell::inputValue, this);
 }

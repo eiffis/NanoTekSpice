@@ -8,7 +8,7 @@
 #include "logger.hpp"
 #include "FactoryComponent.hpp"
 #include "Icomponent.hpp"
-#include "IEditable.hpp"
+#include "AEditable.hpp"
 
 namespace nts {
 
