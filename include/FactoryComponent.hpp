@@ -3,6 +3,8 @@
 
 #include "FactoryBluePrint.hpp"
 #include "Icomponent.hpp"
+
+#include <vector>
 #include <map>
 #include <functional>
 
@@ -17,6 +19,7 @@ namespace ComponentF{
             FactoryCircuit() = default;
             void loadFromFile(std::string path);
             std::unique_ptr<nts::IComponent> createCircuitFromeBluePrint(const std::string& type, const std::string& name);
+            std::vector<std::unique_ptr<nts::IComponent>> CreateSubComponent(std::map<std::string, std::string> SubComponentName);
 
         private:
             BluePrintRegistry bluePrintRegistry;
