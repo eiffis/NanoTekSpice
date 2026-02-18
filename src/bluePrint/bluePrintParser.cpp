@@ -98,7 +98,49 @@ void BluePrintParser::parseVisiblePin(const std::string& line, BluePrint& bp)
 {
     if (line.empty())
         return;
-    Log::Logger::warning("No parser for pin");
+
+    std::istringstream iss(line);
+    std::string token;
+    std::string direction; 
+
+    if (iss >> token >> direction) {
+        size_t sep = token.find(':');
+        if (sep == std::string::npos)
+            throw std::runtime_error("BluePrint Parser: Invalid format");
+
+        std::string internalName = token.substr(0, sep);
+        size_t internalPin = std::stoul(token.substr(sep + 1));
+        PinState state;
+        if (direction == "IN")
+            state = PinState::IN;
+        else 
+            if (direction == "OUT")
+                state = PinState::OUT;
+            else 
+                throw std::runtime_error("BluePrint Parser: Invalid Pin State");
+
+        size_t circuitPinId = bp.ExposePin.size() + 1;
+        bp.ExposePin.push_back(std::make_pair(circuitPinId, state));
+        Connection link;
+
+        if (state == PinState::IN) {
+            link.from.componentName = "self";
+            link.from.pin = circuitPinId;
+            link.to.componentName = internalName;
+            link.to.pin = internalPin;
+        } else {
+            link.from.componentName = internalName;
+            link.from.pin = internalPin;
+            link.to.componentName = "self";
+            link.to.pin = circuitPinId;
+        }
+
+        bp.PinLink.push_back(link);
+        Log::Logger::debug("Exposed Pin added: " + std::to_string(circuitPinId) + " (" + direction + ") linked with " + token);
+    } 
+    else {
+        throw std::runtime_error("BluePrint Parser: Invalid syntax for .pins: " + line);
+    }
 }
 
 void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &bluePrintRegistry)
@@ -130,7 +172,6 @@ void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &blue
         try {
             if (line.empty())
                 continue;
-            //std::cout << line << std::endl; 
             if (this->ParsingByState.count(this->actualState))
                 this->ParsingByState[this->actualState](line, bluePrint);
         }

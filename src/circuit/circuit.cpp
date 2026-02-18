@@ -30,4 +30,110 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
     AComponent(name)
 {
     this->type = type;
+
+    this->_innerSelf.reset(this);
+
+    ComponentF::FactoryComponent factory;
+    std::map<std::string, size_t> nameToIndex;
+
+    for (auto const& [compName, compType] : bp.subComponents) {
+        std::unique_ptr<nts::IComponent> newComp = factory.GetComponent(compType, compName);
+        nameToIndex[compName] = this->_subComponents.size();
+        this->_subComponents.push_back(std::move(newComp));
+    }
+
+    size_t maxPin = 0;
+
+    for (const auto &pinPair : bp.ExposePin)
+        if (pinPair.first > maxPin)
+            maxPin = pinPair.first;
+
+    while (this->pinTab.size() < maxPin)
+        this->pinTab.push_back(nts::pin_t{PinState::IN, TriState::UNDEFINED, {std::nullopt, 0}});
+        
+    for (const auto &pinPair : bp.ExposePin) {
+        size_t index = GETPIN(pinPair.first);
+        if (index < this->pinTab.size())
+            this->pinTab[index].pinState = pinPair.second;
+    }
+    for (const auto &link : bp.PinLink) {
+        if (link.from.componentName == "self") {
+            if (nameToIndex.find(link.to.componentName) != nameToIndex.end()) {
+                size_t idx = nameToIndex[link.to.componentName];
+                this->_subComponents[idx]->setLink(
+                    link.to.pin, 
+                    this->_innerSelf,
+                    link.from.pin
+                );
+            }
+            continue;
+        }
+        if (link.to.componentName == "self") {
+             if (nameToIndex.find(link.from.componentName) != nameToIndex.end()) {
+                size_t idx = nameToIndex[link.from.componentName];
+                this->_internConnection[link.to.pin] = {
+                    this->_subComponents[idx].get(), 
+                    link.from.pin
+                };
+            }
+            continue;
+        }
+        if (nameToIndex.find(link.from.componentName) != nameToIndex.end() && 
+            nameToIndex.find(link.to.componentName) != nameToIndex.end()) {
+            
+            size_t idxFrom = nameToIndex[link.from.componentName];
+            size_t idxTo = nameToIndex[link.to.componentName];
+
+            this->_subComponents[idxFrom]->setLink(
+                link.from.pin, 
+                this->_subComponents[idxTo], 
+                link.to.pin
+            );
+            this->_subComponents[idxTo]->setLink(
+                link.to.pin,
+                this->_subComponents[idxFrom],
+                link.from.pin
+            );
+        }
+    }
+}
+
+nts::Circuit::~Circuit()
+{
+    this->_innerSelf.release();
+}
+
+void nts::Circuit::simulate(size_t tick)
+{
+    this->_lastTick = tick;
+
+    for (auto &component : _subComponents) {
+        component->simulate(tick);
+    }
+}
+
+TriState nts::Circuit::compute(size_t pin)
+{
+    if (GETPIN(pin) >= this->pinTab.size())
+        return TriState::UNDEFINED;
+
+    PinState state = this->pinTab[GETPIN(pin)].pinState;
+
+    if (state == PinState::OUT) {
+        auto it = _internConnection.find(pin);
+        if (it != _internConnection.end()) {
+            TriState val = it->second.first->compute(it->second.second);
+            this->pinTab[GETPIN(pin)].value = val; 
+            
+            return val;
+        }
+    }
+    else if (state == PinState::IN) {
+        TriState val = this->getLinkedValue(pin);
+        this->pinTab[GETPIN(pin)].value = val;
+        
+        return val;
+    }
+
+    return TriState::UNDEFINED;
 }

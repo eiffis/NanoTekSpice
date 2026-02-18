@@ -38,6 +38,7 @@ void Gate::Nor::simulate(size_t tick)
 
 TriState Gate::Nor::compute(size_t pin)
 {
+    Log::Logger::debug("Compute Nor");
     if (pin == 3) {
         TriState in1 = this->getLinkedValue(1); 
         TriState in2 = this->getLinkedValue(2);
