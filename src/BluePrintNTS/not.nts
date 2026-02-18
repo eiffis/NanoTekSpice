@@ -1,0 +1,9 @@
+.chipsets:
+nor nor1
+
+.links:
+self:1 nor1:2
+
+.pins:
+nor1:1 IN
+nor1:3 OUT

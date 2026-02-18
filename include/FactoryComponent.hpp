@@ -19,6 +19,9 @@ namespace ComponentF{
             FactoryCircuit()
             {
                 this->loadFromFile("./src/BluePrintNTS/and.nts");
+                this->loadFromFile("./src/BluePrintNTS/or.nts");
+                this->loadFromFile("./src/BluePrintNTS/xor.nts");
+                this->loadFromFile("./src/BluePrintNTS/not.nts");
             }
             void loadFromFile(std::string path);
             std::unique_ptr<nts::IComponent> createCircuitFromeBluePrint(std::string& type, const std::string& name);
