@@ -145,6 +145,7 @@ void BluePrintParser::parseVisiblePin(const std::string& line, BluePrint& bp)
 
 void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &bluePrintRegistry)
 {
+    Log::Logger::SetLogLvlStr("DEBUG");
     int countLine(0);
 
     if (!fileExists(path))

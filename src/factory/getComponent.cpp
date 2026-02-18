@@ -48,6 +48,7 @@ std::unique_ptr<nts::IComponent> ComponentF::FactoryComponent::GetComponent(std:
     }
     catch(const std::exception& e)
     {
+        std::cout << e.what() << std::endl;
         throw std::runtime_error("Invalid type: " + type);
     }
     throw std::runtime_error("Invalid type: " + type);
