@@ -1,4 +1,5 @@
 #include "FactoryComponent.hpp"
+#include "Circuit.hpp"
 #include <map>
 
 ComponentF::FactoryComponent factoryComp;
@@ -7,10 +8,12 @@ std::vector<std::unique_ptr<nts::IComponent>> ComponentF::FactoryCircuit::Create
 {
     std::vector<std::unique_ptr<nts::IComponent>> SubComponent;
 
-    for (auto SubComponent : SubComponentsName);
+    for (std::pair<std::string, std::string> SubComponentName : SubComponentsName)
+        SubComponent.push_back(factoryComp.GetComponent(SubComponentName.first, SubComponentName.second));
+    return SubComponent;
 }
 
-std::unique_ptr<nts::IComponent> ComponentF::FactoryCircuit::createCircuitFromeBluePrint(const std::string& type, const std::string& name)
+std::unique_ptr<nts::IComponent> ComponentF::FactoryCircuit::createCircuitFromeBluePrint(std::string& type, const std::string& name)
 {
     if (this->bluePrintRegistry.validBluePrint(type) == false)
         throw std::invalid_argument("No matching blue print:" + type);
@@ -20,5 +23,11 @@ std::unique_ptr<nts::IComponent> ComponentF::FactoryCircuit::createCircuitFromeB
         std::cout << bpSelfComp.second << std::endl;
     }
     Log::Logger::info("create circuit from: " + type);
-    return nullptr;
+    return std::make_unique<nts::Circuit>(name, bluePrint, type);
+}
+
+nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string &type) :
+    AComponent(name)
+{
+    this->type = type;
 }

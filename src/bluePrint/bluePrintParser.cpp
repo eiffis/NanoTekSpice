@@ -130,7 +130,7 @@ void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &blue
         try {
             if (line.empty())
                 continue;
-            std::cout << line << std::endl; 
+            //std::cout << line << std::endl; 
             if (this->ParsingByState.count(this->actualState))
                 this->ParsingByState[this->actualState](line, bluePrint);
         }

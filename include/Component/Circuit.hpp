@@ -6,14 +6,15 @@ namespace nts {
 
     class Circuit : public AComponent {
     public:
-        Circuit(const std::string &name);
+        Circuit(const std::string &name, const BluePrint &bp, std::string &type);
+
         virtual ~Circuit() = default;
 
-        void simulate(size_t tick) override;
-        TriState compute(size_t pin);
-        size_t addSubComponent(std::unique_ptr<IComponent> component);
+        void simulate(size_t tick) override{};
+        TriState compute(size_t pin){};
+        size_t addSubComponent(std::unique_ptr<IComponent> component){};
 
-        void addInternalLink(size_t pin, size_t subComponentId, size_t subComponentPin);
+        void addInternalLink(size_t pin, size_t subComponentId, size_t subComponentPin){};
 
     protected:
         std::vector<std::unique_ptr<IComponent>> _subComponents;

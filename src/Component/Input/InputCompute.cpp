@@ -3,7 +3,7 @@
 
 TriState Input::compute(size_t pin)
 {
-    if (pin >= this->pinTab.size())
+    if (pin > this->pinTab.size())
         throw(std::exception());
-    return this->getLinkedValue(pin);
+    return this->pinTab[GETPIN(pin)].value;
 }

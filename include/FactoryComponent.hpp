@@ -16,9 +16,12 @@ namespace ComponentF{
     class FactoryCircuit
     {
         public:
-            FactoryCircuit() = default;
+            FactoryCircuit()
+            {
+                this->loadFromFile("./src/BluePrintNTS/and.nts");
+            }
             void loadFromFile(std::string path);
-            std::unique_ptr<nts::IComponent> createCircuitFromeBluePrint(const std::string& type, const std::string& name);
+            std::unique_ptr<nts::IComponent> createCircuitFromeBluePrint(std::string& type, const std::string& name);
             std::vector<std::unique_ptr<nts::IComponent>> CreateSubComponent(std::map<std::string, std::string> SubComponentName);
 
         private:
@@ -29,9 +32,8 @@ namespace ComponentF{
     class FactoryComponent
     {
         public:
-            FactoryComponent(const std::string &name);
-            FactoryComponent() = default;
-            std::unique_ptr<nts::IComponent> GetComponent(std::string type, std::string name);
+            FactoryComponent();
+            std::unique_ptr<nts::IComponent> GetComponent(std::string type, const std::string &name);
         private:
             std::map<std::string, FnctAComp> CompRegistry;
     };

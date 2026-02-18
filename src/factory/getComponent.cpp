@@ -9,7 +9,7 @@
 #include <map>
 #include <functional>
 
-ComponentF::FactoryComponent::FactoryComponent(const std::string &name)
+ComponentF::FactoryComponent::FactoryComponent()
 {
     CompRegistry["input"] = [](const std::string &name) {
         return std::make_unique<Input>(name);
@@ -31,7 +31,9 @@ ComponentF::FactoryComponent::FactoryComponent(const std::string &name)
     };
 }
 
-std::unique_ptr<nts::IComponent> ComponentF::FactoryComponent::GetComponent(std::string type, std::string name)
+ComponentF::FactoryCircuit FactoryC;
+
+std::unique_ptr<nts::IComponent> ComponentF::FactoryComponent::GetComponent(std::string type,const std::string& name)
 {
     auto Comp = CompRegistry.find(type);
 
@@ -39,5 +41,14 @@ std::unique_ptr<nts::IComponent> ComponentF::FactoryComponent::GetComponent(std:
         Log::Logger::debug("Type: " + type + ": load sucess");
         return Comp->second(name);
     }
-    return nullptr;
+    try
+    {
+        std::unique_ptr<nts::IComponent> newComponent = FactoryC.createCircuitFromeBluePrint(type, name);
+        return newComponent;
+    }
+    catch(const std::exception& e)
+    {
+        throw std::runtime_error("Invalid type: " + type);
+    }
+    throw std::runtime_error("Invalid type: " + type);
 }
