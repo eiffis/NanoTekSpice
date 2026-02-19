@@ -3,16 +3,22 @@
 #include "Icomponent.hpp"
 #include "Shell.hpp"
 
-int main(__attribute_maybe_unused__ int ac, __attribute_maybe_unused__ char **av)
+
+int main(int ac, char **av)
 {
     Log::Logger::SetLogLvlStr("DEBUG");
     Log::Logger::info("Start nano");
-    Shell myShell;
+    if (ac != 2){
+        std::cout << "./nanotekspice [file.nts]" << std::endl;
+        return 84;
+    }
+    Shell myShell(av[1]);
     try {
         myShell.run();
     }
     catch(const std::exception& e) {
         Log::Logger::error(e.what());
+        return 84;
     }    
     
     return 0;    
@@ -33,8 +39,8 @@ int main()
     std::string name = "nor1";
     Component = f1.GetComponent(type, name);
 
-    Component->setPin(5, TriState::TRUE);
-    Component->setPin(6, TriState::TRUE);
+    Component->setPin(5, TriState::FALSE);
+    Component->setPin(6, TriState::FALSE);
     Utils::displayTristate(Component->compute(4), 4);
     }
     catch(const std::exception& e)

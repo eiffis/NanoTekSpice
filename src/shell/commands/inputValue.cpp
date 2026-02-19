@@ -4,26 +4,27 @@
 void Shell::inputValue()
 {
     std::vector<std::string> args = Utils::split(_inputCommand, '=');
-    nts::AEditable *editable;
 
-    if (args.size() < 2){
-       Log::Logger::warning("Invalid arguments for inputValue command");
+    if (args.size() < 2) {
+       Log::Logger::warning("Invalid argument: [name]=[value]");
        return;
     }
-    if (_system.getComponent().getName() == args[0]){
-        editable = dynamic_cast<nts::AEditable*>(&_system.getComponent());
-        if (editable != nullptr){
-            editable->setValue(args[1]);
-        }
-    } else {
-        for (size_t i = 0; i < _system.getComponent().getSubComponent().size(); i++){
-            if (_system.getComponent().getSubComponent()[i].get()->getName() == args[0]){
-                editable = dynamic_cast<nts::AEditable*>(&_system.getComponent());
-                if (editable != nullptr){
-                    editable->setValue(args[1]);
-                }
+
+    auto& components = _system.getComponent().getSubComponent();
+    
+    for (auto& compPtr : components) {
+        if (compPtr->getName() == args[0]) {
+            auto* editable = dynamic_cast<nts::AEditable*>(compPtr.get());
+            
+            if (editable) {
+                editable->setValue(args[1]);
+                return;
+            } else {
+                Log::Logger::warning(args[0] + " is not an editable component [Input || Clock]");
+                return;
             }
         }
     }
-    return;
+
+    std::cerr << "Component '" << args[0] << "' not found" << std::endl;
 }

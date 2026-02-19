@@ -4,7 +4,7 @@
 #include <string>
 #include "nano.hpp"
 
-class Output final : public nts::AEditable {
+class Output final : public nts::AComponent {
     public :
         Output(std::string nameComponent);
         ~Output() override = default;

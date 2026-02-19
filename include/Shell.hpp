@@ -12,6 +12,7 @@ class Shell {
     public:
         void run();
         Shell();
+        Shell(std::string file);
 
     private:
         std::map<std::string, std::function<void()>> CommandName;

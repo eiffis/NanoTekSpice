@@ -15,7 +15,8 @@ namespace nts {
     class Nano
     {
         public:
-            Nano() = default; 
+            Nano(){}
+            Nano(const std::string &fileName); 
             IComponent &getComponent() const {
                 return *TheComponent;
             }

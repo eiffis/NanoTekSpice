@@ -1,29 +1,46 @@
 #include "Shell.hpp"
 #include "nano.hpp"
+#include <algorithm>
 
 void Shell::display()
 {    
-    nts::IComponent &compo = _system.getComponent();
-    const std::vector<std::unique_ptr<nts::IComponent>> &subComponent = compo.getSubComponent();
+    auto &subComponents = _system.getComponent().getSubComponent();
 
     std::cout << "tick: " << _system.getTick() << std::endl;
-    std::cout << "input(s): "<< std::endl;
-    
-    if (compo.getName() == "input"){
-        std::cout << static_cast<int>(compo.getPinValue(0)) << std::endl;
+
+    std::vector<nts::IComponent*> inputs;
+    std::vector<nts::IComponent*> outputs;
+
+    for (auto &comp : subComponents) {
+        std::string type = comp->getType();
+
+        if (type == "input" || type == "clock")
+            inputs.push_back(comp.get());
+        else if (type == "output")
+            outputs.push_back(comp.get());
     }
-    for (size_t i = 0; i < subComponent.size(); i++){
-        if (subComponent[i].get()->getType() == "input"){
-            std::cout << subComponent[i].get()->getName() << ": " << static_cast<int>(subComponent[i].get()->getPinValue(0)) << std::endl;
-        }
+
+    auto sortByAscii = [](nts::IComponent* a, nts::IComponent* b) {
+        return a->getName() < b->getName();
+    };
+
+    std::sort(inputs.begin(), inputs.end(), sortByAscii);
+    std::sort(outputs.begin(), outputs.end(), sortByAscii);
+
+
+    auto convertPintoString = [](int pin) -> std::string {
+        if (pin == -1)
+            return "U";
+        return std::to_string(pin);
+    };
+
+    std::cout << "input(s):" << std::endl;
+    for (auto* in : inputs) {
+        std::cout << "  " << in->getName() << ": " << convertPintoString(static_cast<int>(in->getPinValue(1))) << std::endl;
     }
-    std::cout << "output(s): "<< std::endl;
-    if (compo.getName() == "output"){
-        std::cout << static_cast<int>(compo.getPinValue(0)) << std::endl;
-    }
-    for (size_t i = 0; i < subComponent.size(); i++){
-        if (subComponent[i].get()->getType() == "output"){
-            std::cout << subComponent[i].get()->getName() << ": " << static_cast<int>(subComponent[i].get()->getPinValue(0)) << std::endl;
-        }
+
+    std::cout << "output(s):" << std::endl;
+    for (auto* out : outputs) {
+        std::cout << "  " << out->getName() << ": " << convertPintoString(static_cast<int>(out->getPinValue(1))) << std::endl;
     }
 }

@@ -18,7 +18,6 @@ namespace nts {
 
     protected:
         std::unique_ptr<IComponent> _innerSelf;
-        std::vector<std::unique_ptr<IComponent>> _subComponents;
         std::map<size_t, std::pair<IComponent *, size_t>> _internConnection;
     };
 }

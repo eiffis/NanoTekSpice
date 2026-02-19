@@ -38,8 +38,8 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
 
     for (auto const& [compName, compType] : bp.subComponents) {
         std::unique_ptr<nts::IComponent> newComp = factory.GetComponent(compType, compName);
-        nameToIndex[compName] = this->_subComponents.size();
-        this->_subComponents.push_back(std::move(newComp));
+        nameToIndex[compName] = this->subComponents.size();
+        this->subComponents.push_back(std::move(newComp));
     }
 
     size_t maxPin = 0;
@@ -50,7 +50,7 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
 
     while (this->pinTab.size() < maxPin)
         this->pinTab.push_back(nts::pin_t{PinState::IN, TriState::UNDEFINED, {std::nullopt, 0}});
-        
+
     for (const auto &pinPair : bp.ExposePin) {
         size_t index = GETPIN(pinPair.first);
         if (index < this->pinTab.size())
@@ -60,7 +60,7 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
         if (link.from.componentName == "self") {
             if (nameToIndex.find(link.to.componentName) != nameToIndex.end()) {
                 size_t idx = nameToIndex[link.to.componentName];
-                this->_subComponents[idx]->setLink(
+                this->subComponents[idx]->setLink(
                     link.to.pin, 
                     this->_innerSelf,
                     link.from.pin
@@ -72,7 +72,7 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
              if (nameToIndex.find(link.from.componentName) != nameToIndex.end()) {
                 size_t idx = nameToIndex[link.from.componentName];
                 this->_internConnection[link.to.pin] = {
-                    this->_subComponents[idx].get(), 
+                    this->subComponents[idx].get(), 
                     link.from.pin
                 };
             }
@@ -84,14 +84,14 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
             size_t idxFrom = nameToIndex[link.from.componentName];
             size_t idxTo = nameToIndex[link.to.componentName];
 
-            this->_subComponents[idxFrom]->setLink(
+            this->subComponents[idxFrom]->setLink(
                 link.from.pin, 
-                this->_subComponents[idxTo], 
+                this->subComponents[idxTo], 
                 link.to.pin
             );
-            this->_subComponents[idxTo]->setLink(
+            this->subComponents[idxTo]->setLink(
                 link.to.pin,
-                this->_subComponents[idxFrom],
+                this->subComponents[idxFrom],
                 link.from.pin
             );
         }
@@ -107,8 +107,14 @@ void nts::Circuit::simulate(size_t tick)
 {
     this->_lastTick = tick;
 
-    for (auto &component : _subComponents) {
+    for (auto &component : this->subComponents) {
         component->simulate(tick);
+    }
+
+    for (auto &comp : this->subComponents) {
+        if (comp->getType() == "output") {
+            comp->compute(1); 
+        }
     }
 }
 

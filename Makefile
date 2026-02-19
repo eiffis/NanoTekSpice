@@ -57,6 +57,7 @@ SRC += src/bluePrint/bluePrintParser.cpp
 
 ##Circuit
 SRC += src/circuit/circuit.cpp
+SRC += src/nano.cpp
 
 ##Utils
 SRC += src/utils/split.cpp

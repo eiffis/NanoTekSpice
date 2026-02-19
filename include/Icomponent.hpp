@@ -45,7 +45,7 @@ namespace nts {
     typedef struct pin_s{
         PinState pinState;
         TriState value = TriState::UNDEFINED;
-        /*externConnection gère les interactions entre des composant Exterieur a ses enfant*/
+        
         std::pair<std::optional<std::reference_wrapper<std::unique_ptr<IComponent>>>, size_t> ExternConnection;
     } pin_t;
 
@@ -67,7 +67,7 @@ namespace nts {
             size_t getLastTick() const override { return _lastTick; }
             
             TriState getState(size_t pin) { return pinTab.at(GETPIN(pin)).value; }
-            void setLink(size_t pin, std::unique_ptr<IComponent> &other, size_t otherPin) override { /* A regarder*/
+            void setLink(size_t pin, std::unique_ptr<IComponent> &other, size_t otherPin) override {
                 if (GETPIN(pin) >= pinTab.size()){
                     std::cout << "Out of bounds." << std::endl;
                     return;
@@ -90,8 +90,6 @@ namespace nts {
                 return TriState::UNDEFINED;
             }
             void setPin(size_t pin, TriState value) override {
-                //if (pin == 0 || pin > pinTab.size())
-                //    throw std::runtime_error("Error");
                 std::cout << "Set the pin " << pin << std::endl;
                 pinTab[GETPIN(pin)].value = value;
             };
@@ -103,8 +101,6 @@ namespace nts {
             std::string type;
             size_t _lastTick = 0;
             std::vector<pin_t> pinTab;
-    
-            /*Sous composant*/
             std::vector<std::unique_ptr<IComponent>> subComponents;
     };
 }

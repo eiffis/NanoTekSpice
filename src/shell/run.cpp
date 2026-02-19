@@ -9,7 +9,6 @@ void Shell::run()
     while(1) {
         std::cout << "> ";
         if (std::cin.eof()){
-        
             throw std::runtime_error("(CTRL+D)");
         }
         if (!getline(std::cin, cmdName))
