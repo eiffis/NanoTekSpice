@@ -1,0 +1,40 @@
+.chipsets:
+xor xor1
+xor xor2
+xor xor3
+xor xor4
+false vss
+true vdd
+
+.links:
+self:1 xor1:1
+self:2 xor1:2
+xor1:3 self:3
+
+self:5 xor2:1
+self:6 xor2:2
+xor2:3 self:4
+
+self:8 xor3:1
+self:9 xor3:2
+xor3:3 self:10
+
+self:12 xor4:1
+self:13 xor4:2
+xor4:3 self:11
+
+.pins:
+xor1:1 IN
+xor1:2 IN
+xor1:3 OUT
+xor2:3 OUT
+xor2:1 IN
+xor2:2 IN
+vss:1 IN
+xor3:1 IN
+xor3:2 IN
+xor3:3 OUT
+xor4:3 OUT
+xor4:1 IN
+xor4:2 IN
+vdd:1 IN

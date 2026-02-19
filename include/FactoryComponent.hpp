@@ -18,10 +18,15 @@ namespace ComponentF{
         public:
             FactoryCircuit()
             {
+                /*Elementary components:*/
                 this->loadFromFile("./src/BluePrintNTS/and.nts");
                 this->loadFromFile("./src/BluePrintNTS/or.nts");
                 this->loadFromFile("./src/BluePrintNTS/xor.nts");
                 this->loadFromFile("./src/BluePrintNTS/not.nts");
+                /*Gates components*/
+                this->loadFromFile("./src/BluePrintNTS/4001.nts");
+                this->loadFromFile("./src/BluePrintNTS/4030.nts");
+                this->loadFromFile("./src/BluePrintNTS/4071.nts");
                 this->loadFromFile("./src/BluePrintNTS/4081.nts");
             }
             void loadFromFile(std::string path);

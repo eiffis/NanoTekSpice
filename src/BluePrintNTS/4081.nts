@@ -1,40 +1,40 @@
 .chipsets:
-and g1
-and g2
-and g3
-and g4
+and and1
+and and2
+and and3
+and and4
 false vss
 true vdd
 
 .links:
-self:1 g1:1
-self:2 g1:2
-g1:3 self:3
+self:1 and1:1
+self:2 and1:2
+and1:3 self:3
 
-self:5 g2:1
-self:6 g2:2
-g2:3 self:4
+self:5 and2:1
+self:6 and2:2
+and2:3 self:4
 
-self:8 g3:1
-self:9 g3:2
-g3:3 self:10
+self:8 and3:1
+self:9 and3:2
+and3:3 self:10
 
-self:12 g4:1
-self:13 g4:2
-g4:3 self:11
+self:12 and4:1
+self:13 and4:2
+and4:3 self:11
 
 .pins:
-g1:1 IN
-g1:2 IN
-g1:3 OUT
-g2:3 OUT
-g2:1 IN
-g2:2 IN
+and1:1 IN
+and1:2 IN
+and1:3 OUT
+and2:3 OUT
+and2:1 IN
+and2:2 IN
 vss:1 IN
-g3:1 IN
-g3:2 IN
-g3:3 OUT
-g4:3 OUT
-g4:1 IN
-g4:2 IN
+and3:1 IN
+and3:2 IN
+and3:3 OUT
+and4:3 OUT
+and4:1 IN
+and4:2 IN
 vdd:1 IN

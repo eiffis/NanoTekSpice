@@ -1,0 +1,40 @@
+.chipsets:
+or or1
+or or2
+or or3
+or or4
+false vss
+true vdd
+
+.links:
+self:1 or1:1
+self:2 or1:2
+or1:3 self:3
+
+self:5 or2:1
+self:6 or2:2
+or2:3 self:4
+
+self:8 or3:1
+self:9 or3:2
+or3:3 self:10
+
+self:12 or4:1
+self:13 or4:2
+or4:3 self:11
+
+.pins:
+or1:1 IN
+or1:2 IN
+or1:3 OUT
+or2:3 OUT
+or2:1 IN
+or2:2 IN
+vss:1 IN
+or3:1 IN
+or3:2 IN
+or3:3 OUT
+or4:3 OUT
+or4:1 IN
+or4:2 IN
+vdd:1 IN

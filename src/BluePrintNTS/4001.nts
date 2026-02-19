@@ -1,0 +1,40 @@
+.chipsets:
+nor nor1
+nor nor2
+nor nor3
+nor nor4
+false vss
+true vdd
+
+.links:
+self:1 nor1:1
+self:2 nor1:2
+nor1:3 self:3
+
+self:5 nor2:1
+self:6 nor2:2
+nor2:3 self:4
+
+self:8 nor3:1
+self:9 nor3:2
+nor3:3 self:10
+
+self:12 nor4:1
+self:13 nor4:2
+nor4:3 self:11
+
+.pins:
+nor1:1 IN
+nor1:2 IN
+nor1:3 OUT
+nor2:3 OUT
+nor2:1 IN
+nor2:2 IN
+vss:1 IN
+nor3:1 IN
+nor3:2 IN
+nor3:3 OUT
+nor4:3 OUT
+nor4:1 IN
+nor4:2 IN
+vdd:1 IN
