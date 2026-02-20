@@ -36,12 +36,13 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
     ComponentF::FactoryComponent factory;
     std::map<std::string, size_t> nameToIndex;
 
+    try
+    {   
     for (auto const& [compName, compType] : bp.subComponents) {
         std::unique_ptr<nts::IComponent> newComp = factory.GetComponent(compType, compName);
         nameToIndex[compName] = this->subComponents.size();
         this->subComponents.push_back(std::move(newComp));
     }
-
     size_t maxPin = 0;
 
     for (const auto &pinPair : bp.ExposePin)
@@ -95,6 +96,13 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
                 link.from.pin
             );
         }
+    }
+    }
+    catch(const std::exception& e)
+    {
+        std::cerr << e.what() << '\n';
+        this->_innerSelf.release();
+        throw e;
     }
 }
 

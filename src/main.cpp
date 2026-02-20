@@ -12,8 +12,8 @@ int main(int ac, char **av)
         std::cout << "./nanotekspice [file.nts]" << std::endl;
         return 84;
     }
-    Shell myShell(av[1]);
     try {
+        Shell myShell(av[1]);
         myShell.run();
     }
     catch(const std::exception& e) {

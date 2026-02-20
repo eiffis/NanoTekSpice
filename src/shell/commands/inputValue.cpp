@@ -14,7 +14,7 @@ void Shell::inputValue()
     
     for (auto& compPtr : components) {
         if (compPtr->getName() == args[0]) {
-            auto* editable = dynamic_cast<nts::AEditable*>(compPtr.get());
+            auto *editable = dynamic_cast<nts::AEditable*>(compPtr.get());
             
             if (editable) {
                 editable->setValue(args[1]);
