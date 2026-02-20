@@ -1,0 +1,44 @@
+.chipsets:
+not not1
+not not2
+not not3
+not not4
+not not5
+not not6
+false vss
+true vdd
+
+.links:
+self:1 not1:1
+not1:2 self:2
+
+self:3 not2:1
+not2:2 self:4
+
+self:5 not3:1
+not3:2 self:6
+
+self:9 not4:1
+not4:2 self:8
+
+self:11 not5:1
+not5:2 self:10
+
+self:13 not6:1
+not6:2 self:12
+
+.pins:
+not1:1 IN
+not1:2 OUT
+not2:1 IN
+not2:2 OUT
+not3:1 IN
+not3:2 OUT
+vss:1 IN
+not4:2 OUT
+not4:1 IN
+not5:2 OUT
+not5:1 IN
+not6:2 OUT
+not6:1 IN
+vdd:1 IN

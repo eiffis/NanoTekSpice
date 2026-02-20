@@ -26,8 +26,9 @@ namespace ComponentF{
                 this->loadFromFile("./src/BluePrintNTS/nand.nts");
                 /*Gates components*/
                 this->loadFromFile("./src/BluePrintNTS/4001.nts");
-                this->loadFromFile("./src/BluePrintNTS/nand.nts");
+                this->loadFromFile("./src/BluePrintNTS/4011.nts");
                 this->loadFromFile("./src/BluePrintNTS/4030.nts");
+                this->loadFromFile("./src/BluePrintNTS/4069.nts");
                 this->loadFromFile("./src/BluePrintNTS/4071.nts");
                 this->loadFromFile("./src/BluePrintNTS/4081.nts");
             }
