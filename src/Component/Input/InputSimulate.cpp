@@ -2,5 +2,6 @@
 
 void Input::simulate(size_t tick)
 {
-    return (void)tick;
+    this->_lastTick = tick;
+    this->pinTab[0].value = nextInput; 
 }

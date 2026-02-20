@@ -14,8 +14,10 @@ void Shell::display()
 
         if (type == "input" || type == "clock")
             inputs.push_back(comp.get());
-        else if (type == "output")
+        else if (type == "output"){
             outputs.push_back(comp.get());
+            comp->compute(1);
+        }
     }
 
     auto sortByAscii = [](nts::IComponent* a, nts::IComponent* b) {
