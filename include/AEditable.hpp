@@ -10,6 +10,8 @@ namespace nts {
                     nextInput= TriState::FALSE;
                 if (value == "1")
                     nextInput = TriState::TRUE;
+                if (value == "U")
+                    nextInput = TriState::UNDEFINED;
             }
         protected:
             AEditable(const std::string &nameComponent) :

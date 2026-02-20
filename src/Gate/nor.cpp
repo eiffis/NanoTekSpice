@@ -33,9 +33,7 @@ TriState Gate::Nor::GetNor(TriState input1, TriState input2) {
 
 void Gate::Nor::simulate(size_t tick)
 {
-    this->_lastTick = tick;
-
-    
+    this->_lastTick = tick; 
 }
 
 TriState Gate::Nor::compute(size_t pin)

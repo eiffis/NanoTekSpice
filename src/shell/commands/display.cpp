@@ -41,6 +41,6 @@ void Shell::display()
 
     std::cout << "output(s):" << std::endl;
     for (auto* out : outputs) {
-        std::cout << "  " << out->getName() << ": " << convertPintoString(static_cast<int>(out->getPinValue(1))) << std::endl;
+        std::cout << "  " << out->getName() << ": " << convertPintoString(static_cast<int>(out->getLinkedValue(1))) << std::endl;
     }
 }
