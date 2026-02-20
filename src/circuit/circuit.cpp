@@ -115,7 +115,7 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
     {
         std::cerr << e.what() << '\n';
         this->_innerSelf.release();
-        throw e;
+        throw ;
     }
 }
 
