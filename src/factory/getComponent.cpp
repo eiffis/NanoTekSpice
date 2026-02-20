@@ -31,8 +31,6 @@ ComponentF::FactoryComponent::FactoryComponent()
     };
 }
 
-ComponentF::FactoryCircuit FactoryC;
-
 std::unique_ptr<nts::IComponent> ComponentF::FactoryComponent::GetComponent(std::string type,const std::string& name)
 {
     auto Comp = CompRegistry.find(type);
@@ -43,7 +41,11 @@ std::unique_ptr<nts::IComponent> ComponentF::FactoryComponent::GetComponent(std:
     }
     try
     {
+        Log::Logger::SetLogLvl(Log::Logger::NONE);
+        ComponentF::FactoryCircuit FactoryC;
+        
         std::unique_ptr<nts::IComponent> newComponent = FactoryC.createCircuitFromeBluePrint(type, name);
+        Log::Logger::SetLogLvl(Log::Logger::DEBUG);
         return newComponent;
     }
     catch(const std::exception& e)

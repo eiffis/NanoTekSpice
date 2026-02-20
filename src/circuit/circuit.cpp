@@ -2,14 +2,24 @@
 #include "Circuit.hpp"
 #include <map>
 
-ComponentF::FactoryComponent factoryComp;
 
 std::vector<std::unique_ptr<nts::IComponent>> ComponentF::FactoryCircuit::CreateSubComponent(std::map<std::string, std::string> SubComponentsName)
 {
     std::vector<std::unique_ptr<nts::IComponent>> SubComponent;
 
+    try
+    {
+    Log::Logger::SetLogLvl(Log::Logger::NONE);
+    ComponentF::FactoryComponent factoryComp;
+    Log::Logger::SetLogLvl(Log::Logger::DEBUG);
+
     for (std::pair<std::string, std::string> SubComponentName : SubComponentsName)
         SubComponent.push_back(factoryComp.GetComponent(SubComponentName.first, SubComponentName.second));
+    }
+    catch(const std::exception& e)
+    {
+        std::cerr << e.what() << '\n';
+    }
     return SubComponent;
 }
 
@@ -33,11 +43,14 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
 
     this->_innerSelf.reset(this);
 
-    ComponentF::FactoryComponent factory;
     std::map<std::string, size_t> nameToIndex;
 
     try
-    {   
+    {
+    Log::Logger::SetLogLvl(Log::Logger::NONE);
+    ComponentF::FactoryComponent factory;
+    Log::Logger::SetLogLvl(Log::Logger::DEBUG);
+
     for (auto const& [compName, compType] : bp.subComponents) {
         std::unique_ptr<nts::IComponent> newComp = factory.GetComponent(compType, compName);
         nameToIndex[compName] = this->subComponents.size();

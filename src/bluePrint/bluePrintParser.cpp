@@ -55,6 +55,8 @@ void BluePrintParser::parseChipset(const std::string& line, BluePrint& bp)
     std::string name;
 
     if (iss >> type >> name) {
+        if (bp.subComponents.find(name) != bp.subComponents.end())
+            throw std::runtime_error("Parsing error: component name already declared in chipset: " + name);
         bp.subComponents[name] = type;
     }
 }
@@ -147,7 +149,6 @@ void BluePrintParser::parseVisiblePin(const std::string& line, BluePrint& bp)
 
 void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &bluePrintRegistry)
 {
-    Log::Logger::SetLogLvlStr("DEBUG");
     int countLine(0);
 
     if (!fileExists(path))
