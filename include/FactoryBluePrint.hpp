@@ -49,6 +49,7 @@ class BluePrintParser {
         std::string cleanLine(const std::string &line);
 
     private:
+        bool chipsetFind = false;
         ParserState actualState;
         std::map<ParserState, std::function<void(const std::string&, BluePrint&)>> ParsingByState;
 

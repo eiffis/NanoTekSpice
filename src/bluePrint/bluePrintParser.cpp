@@ -27,6 +27,7 @@ bool BluePrintParser::checkState(const std::string& line)
 {
     if (line == ".chipsets:"){
         this->actualState = ParserState::CHIPSETS;
+        this->chipsetFind = true;
         return true;
     }
     else if (line == ".links:"){
@@ -66,13 +67,15 @@ void BluePrintParser::parseLink(const std::string& line, BluePrint& bp)
     std::string strFrom;
     std::string strTo;
 
-    auto getPinRef = [](const std::string& str) -> PinRef {
+    auto getPinRef = [](const std::string& str, std::map<std::string, std::string>& subComponents) -> PinRef {
         size_t sep = str.find(':');
         if (sep == std::string::npos)
             throw std::invalid_argument("Parsing error miss ':' :" + str);
         PinRef ref;
         ref.componentName = str.substr(0, sep);
         ref.pin = std::stoul(str.substr(sep + 1));
+        if (ref.componentName != "self" && subComponents.find(ref.componentName) == subComponents.end())
+            throw std::runtime_error("Parsing error: component name not declared in chipset link: " + ref.componentName);
         return ref;
     };
 
@@ -80,8 +83,8 @@ void BluePrintParser::parseLink(const std::string& line, BluePrint& bp)
         Connection connect;
         
         try {
-            connect.from = getPinRef(strFrom);
-            connect.to = getPinRef(strTo);
+            connect.from = getPinRef(strFrom, bp.subComponents);
+            connect.to = getPinRef(strTo, bp.subComponents);
             
             bp.PinLink.push_back(connect);
             Log::Logger::debug("Link add: " + strFrom + " -> " + strTo);
@@ -138,9 +141,8 @@ void BluePrintParser::parseVisiblePin(const std::string& line, BluePrint& bp)
         bp.PinLink.push_back(link);
         Log::Logger::debug("Exposed Pin added: " + std::to_string(circuitPinId) + " (" + direction + ") linked with " + token);
     } 
-    else {
+    else
         throw std::runtime_error("BluePrint Parser: Invalid syntax for .pins: " + line);
-    }
 }
 
 void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &bluePrintRegistry)
@@ -180,6 +182,8 @@ void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &blue
             throw std::runtime_error(path + ":" + std::to_string(countLine) + ": " + e.what());
         }
     }
+    if (this->chipsetFind == false)
+        throw std::runtime_error("BluePrint Parser: Invalid syntax no .chipsets");
     Log::Logger::info("Load blue print of type: " + bluePrint.type);
     bluePrintRegistry.addBlueprint(bluePrint.type, bluePrint);
 }
