@@ -3,5 +3,5 @@
 
 void Shell::helper()
 {
-    std::cout << "Commande Helper" << std::endl;
+    std::cerr << "Commande Helper" << std::endl;
 }

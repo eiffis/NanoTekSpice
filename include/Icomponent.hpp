@@ -92,7 +92,6 @@ namespace nts {
                 return TriState::UNDEFINED;
             }
             void setPin(size_t pin, TriState value) override {
-                std::cout << "Set the pin " << pin << std::endl;
                 pinTab[GETPIN(pin)].value = value;
             };
     
