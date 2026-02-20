@@ -1,0 +1,40 @@
+.chipsets:
+nand nand1
+nand nand2
+nand nand3
+nand nand4
+false vss
+true vdd
+
+.links:
+self:1 nand1:1
+self:2 nand1:2
+nand1:3 self:3
+
+self:5 nand2:1
+self:6 nand2:2
+nand2:3 self:4
+
+self:8 nand3:1
+self:9 nand3:2
+nand3:3 self:10
+
+self:12 nand4:1
+self:13 nand4:2
+nand4:3 self:11
+
+.pins:
+nand1:1 IN
+nand1:2 IN
+nand1:3 OUT
+nand2:3 OUT
+nand2:1 IN
+nand2:2 IN
+vss:1 IN
+nand3:1 IN
+nand3:2 IN
+nand3:3 OUT
+nand4:3 OUT
+nand4:1 IN
+nand4:2 IN
+vdd:1 IN
