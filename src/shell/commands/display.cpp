@@ -6,8 +6,6 @@ void Shell::display()
 {    
     auto &subComponents = _system.getComponent().getSubComponent();
 
-    std::cout << "tick: " << _system.getTick() << std::endl;
-
     std::vector<nts::IComponent*> inputs;
     std::vector<nts::IComponent*> outputs;
 

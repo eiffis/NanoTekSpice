@@ -59,7 +59,7 @@ namespace nts {
             }
             TriState getPinValue(size_t pinIndex) const override {
                 if (pinIndex > pinTab.size()){
-                    std::cout << "Out of bounds" << std::endl;
+                    std::cerr << "Out of bounds" << std::endl;
                     std::exit(EXIT_FAILURE);
                 }
                 return pinTab[GETPIN(pinIndex)].value;
@@ -69,7 +69,7 @@ namespace nts {
             TriState getState(size_t pin) { return pinTab.at(GETPIN(pin)).value; }
             void setLink(size_t pin, std::unique_ptr<IComponent> &other, size_t otherPin) override {
                 if (GETPIN(pin) >= pinTab.size()){
-                    std::cout << "Out of bounds." << std::endl;
+                    std::cerr << "Out of bounds." << std::endl;
                     return;
                 }
                 pinTab[GETPIN(pin)].ExternConnection = std::make_pair(std::ref(other), otherPin);
