@@ -79,18 +79,18 @@ namespace nts {
             {
                 size_t linkedPin = GETPIN(pin);
                 
-                if (pinTab[linkedPin].value != TriState::UNDEFINED){
+                if (pinTab[linkedPin].value != TriState::UNDEFINED)
                     return pinTab[linkedPin].value;
-                }
+
                 if (pinTab[linkedPin].ExternConnection.first.has_value()){
                     std::unique_ptr<nts::IComponent> &linkedComponent = pinTab[linkedPin].ExternConnection.first.value().get();
                     size_t linkedComponentPin = pinTab[linkedPin].ExternConnection.second;
-                    //Log::Logger::debug("Get linked value:" + std::to_string(static_cast<int>(linkedComponent->compute(linkedComponentPin))));
                     return linkedComponent->compute(linkedComponentPin);
                 }
-                Log::Logger::error("Get linked value failed: pin:" + std::to_string(pin));
+                Log::Logger::warning("Get linked value failed:no component pin link:" + std::to_string(pin));
                 return TriState::UNDEFINED;
             }
+
             void setPin(size_t pin, TriState value) override {
                 pinTab[GETPIN(pin)].value = value;
             };
@@ -98,6 +98,8 @@ namespace nts {
         protected:
             AComponent(const std::string &nameComponent) :
                 name(nameComponent){};
+
+            bool _isComputing = false;
             const std::string name;
             std::string type;
             size_t _lastTick = 0;

@@ -29,9 +29,6 @@ std::unique_ptr<nts::IComponent> ComponentF::FactoryCircuit::createCircuitFromeB
         throw std::invalid_argument("No matching blue print:" + type);
     
     const BluePrint &bluePrint = this->bluePrintRegistry.getBlueprint(type);
-    //for (auto bpSelfComp : bluePrint.subComponents){
-    //    std::cout << bpSelfComp.second << std::endl;
-    //}
     Log::Logger::info("create circuit from: " + type);
     return std::make_unique<nts::Circuit>(name, bluePrint, type);
 }
@@ -126,6 +123,8 @@ nts::Circuit::~Circuit()
 
 void nts::Circuit::simulate(size_t tick)
 {
+    if (tick == this->_lastTick)
+        return;
     this->_lastTick = tick;
 
     for (auto &component : this->subComponents) {
@@ -141,26 +140,29 @@ void nts::Circuit::simulate(size_t tick)
 
 TriState nts::Circuit::compute(size_t pin)
 {
+    if (this->_isComputing == true)
+        return TriState::UNDEFINED;
     if (GETPIN(pin) >= this->pinTab.size())
         return TriState::UNDEFINED;
-
+    this->_isComputing = true;
+    
     PinState state = this->pinTab[GETPIN(pin)].pinState;
+    TriState val = TriState::UNDEFINED;
 
     if (state == PinState::OUT) {
         auto it = _internConnection.find(pin);
         if (it != _internConnection.end()) {
-            TriState val = it->second.first->compute(it->second.second);
+            val = it->second.first->compute(it->second.second);
             this->pinTab[GETPIN(pin)].value = val; 
-            
+            this->_isComputing = false;
             return val;
         }
     }
     else if (state == PinState::IN) {
-        TriState val = this->getLinkedValue(pin);
-        this->pinTab[GETPIN(pin)].value = val;
-        
-        return val;
+        __attribute_maybe_unused__ TriState val = this->getLinkedValue(pin);
+        //this->pinTab[GETPIN(pin)].value = val;
+        val = this->getLinkedValue(pin);
     }
-
-    return TriState::UNDEFINED;
+    this->_isComputing = false;
+    return val;
 }

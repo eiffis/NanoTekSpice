@@ -25,6 +25,5 @@ void Shell::inputValue()
             }
         }
     }
-
-    std::cerr << "Component '" << args[0] << "' not found" << std::endl;
+    Log::Logger::warning("Component '" + args[0] + "' not found");
 }

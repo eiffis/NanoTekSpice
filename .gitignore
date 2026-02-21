@@ -4,3 +4,4 @@ nanotekspice
 .vscode
 .*
 *.gn
+test.nts

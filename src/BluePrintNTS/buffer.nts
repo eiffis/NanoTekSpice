@@ -1,0 +1,12 @@
+.chipsets:
+not not1
+not not2
+
+.links:
+self:1 not1:1
+not1:2 not2:1
+not2:2 self:2
+
+.pins:
+not1:1 IN
+not2:2 OUT

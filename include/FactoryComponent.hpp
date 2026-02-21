@@ -19,6 +19,7 @@ namespace ComponentF{
             FactoryCircuit()
             {
                 /*Elementary components:*/
+                this->loadFromFile("./src/BluePrintNTS/buffer.nts");
                 this->loadFromFile("./src/BluePrintNTS/and.nts");
                 this->loadFromFile("./src/BluePrintNTS/or.nts");
                 this->loadFromFile("./src/BluePrintNTS/xor.nts");
