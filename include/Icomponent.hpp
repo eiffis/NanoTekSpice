@@ -75,13 +75,16 @@ namespace nts {
             {
                 size_t linkedPin = GETPIN(pin);
                 
-                if (pinTab[linkedPin].value != TriState::UNDEFINED)
+                if (pinTab[linkedPin].value != TriState::UNDEFINED){
+                    Log::Logger::debug("intern value set");
                     return pinTab[linkedPin].value;
+                }
 
                 if (pinTab[linkedPin].ExternConnection.first.has_value()){
                     std::unique_ptr<nts::IComponent> &linkedComponent = pinTab[linkedPin].ExternConnection.first.value().get();
                     size_t linkedComponentPin = pinTab[linkedPin].ExternConnection.second;
-                    return linkedComponent->compute(linkedComponentPin);
+                    TriState val = linkedComponent->compute(linkedComponentPin);
+                    return val;
                 }
                 Log::Logger::warning("Get linked value failed:no component pin link:" + std::to_string(pin));
                 return TriState::UNDEFINED;

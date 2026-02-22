@@ -30,6 +30,7 @@ TriState Gate::Nor::GetNor(TriState input1, TriState input2) {
     return TriState::FALSE;
 }
 
+#include "utils.hpp"
 
 void Gate::Nor::simulate(size_t tick)
 {
@@ -38,15 +39,19 @@ void Gate::Nor::simulate(size_t tick)
 
 TriState Gate::Nor::compute(size_t pin)
 {
+    //Log::Logger::debug("compute nor");
     if (pin == 3) {
         TriState in1 = this->getLinkedValue(1); 
         TriState in2 = this->getLinkedValue(2);
         TriState result = this->GetNor(in1, in2);
+        //Log::Logger::debug("execute nor |");
+        //Utils::displayTristate(in1, 1);
+        //Utils::displayTristate(in1, 2);
 
-        this->pinTab[GETPIN(3)].value = result;
         return result;
     }
     if (pin == 1 || pin == 2)
         return this->getLinkedValue(pin);
+    Log::Logger::debug("UNDEFINED NOR");
     return TriState::UNDEFINED;
 }

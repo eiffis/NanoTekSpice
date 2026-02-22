@@ -140,13 +140,20 @@ void nts::Circuit::simulate(size_t tick)
 
 TriState nts::Circuit::compute(size_t pin)
 {
-    if (this->_isComputing == true)
-        return TriState::UNDEFINED;
     if (GETPIN(pin) >= this->pinTab.size())
         return TriState::UNDEFINED;
+
+    PinState state = this->pinTab[GETPIN(pin)].pinState;
+
+    if (state == PinState::IN) {
+        return this->getLinkedValue(pin);
+    }
+    if (this->_isComputing == true){
+        Log::Logger::debug("Find infinite loop");
+        return TriState::UNDEFINED;
+    }
     this->_isComputing = true;
     
-    PinState state = this->pinTab[GETPIN(pin)].pinState;
     TriState val = TriState::UNDEFINED;
 
     if (state == PinState::OUT) {
@@ -159,7 +166,6 @@ TriState nts::Circuit::compute(size_t pin)
         }
     }
     else if (state == PinState::IN) {
-        __attribute_maybe_unused__ TriState val = this->getLinkedValue(pin);
         //this->pinTab[GETPIN(pin)].value = val;
         val = this->getLinkedValue(pin);
     }

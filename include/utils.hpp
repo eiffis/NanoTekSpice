@@ -6,6 +6,7 @@
 #include <cctype>
 #include "Icomponent.hpp"
 
+
 namespace Utils {
     std::vector<std::string> split(const std::string &str, const char c);
     inline void displayTristate(TriState value, size_t pin)

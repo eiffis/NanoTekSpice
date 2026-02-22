@@ -33,6 +33,7 @@ void Shell::display()
             return "U";
         return std::to_string(pin);
     };
+    std::cout << "tick: " << this->_system.getTick() << std::endl;
 
     std::cout << "input(s):" << std::endl;
     for (auto* in : inputs) {
