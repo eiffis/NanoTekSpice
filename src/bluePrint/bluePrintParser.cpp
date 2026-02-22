@@ -157,6 +157,8 @@ void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &blue
 {
     int countLine(0);
 
+    if (!path.ends_with(".nts"))
+        throw std::runtime_error("Blue Print Parser: extension don't match with .nts :" + path);
     if (!fileExists(path))
         throw std::runtime_error("Blue Print Parser: File didn't exist :" + path);
     
