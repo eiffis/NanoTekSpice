@@ -2,6 +2,9 @@
 #include <stdexcept>
 #include <filesystem>
 #include <fstream>
+#include <type_traits>
+
+#include "utils.hpp"
 #include "FactoryBluePrint.hpp"
 
 
@@ -74,6 +77,9 @@ void BluePrintParser::parseLink(const std::string& line, BluePrint& bp)
         if (sep == std::string::npos)
             throw std::invalid_argument("Parsing error miss ':' :" + str);
         PinRef ref;
+        if (!Utils::is_integer(str.substr(sep + 1))){
+            throw std::runtime_error("Parsing error: pin must be an unsigned integer: " + ref.componentName);
+        }
         ref.componentName = str.substr(0, sep);
         ref.pin = std::stoul(str.substr(sep + 1));
         if (ref.componentName != "self" && subComponents.find(ref.componentName) == subComponents.end())
