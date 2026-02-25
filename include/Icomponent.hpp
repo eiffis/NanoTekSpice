@@ -86,7 +86,7 @@ namespace nts {
                     TriState val = linkedComponent->compute(linkedComponentPin);
                     return val;
                 }
-                Log::Logger::warning("Get linked value failed:no component pin link:" + std::to_string(pin));
+                //Log::Logger::warning("Get linked value failed:no component pin link:" + std::to_string(pin));
                 return TriState::UNDEFINED;
             }
 

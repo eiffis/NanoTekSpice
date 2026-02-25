@@ -50,8 +50,9 @@ SRC += src/Component/True/Constructor.cpp
 SRC += src/Component/True/TrueCompute.cpp
 SRC += src/Component/True/TrueSimulate.cpp
 
-## Component C4013
+## Component Advanced
 SRC += src/Component/advanced/C4013.cpp
+SRC += src/Component/advanced/logger.cpp
 
 ##Factory
 SRC += src/factory/getComponent.cpp

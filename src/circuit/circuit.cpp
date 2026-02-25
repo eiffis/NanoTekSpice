@@ -165,10 +165,9 @@ TriState nts::Circuit::compute(size_t pin)
             return val;
         }
     }
-    else if (state == PinState::IN) {
-        //this->pinTab[GETPIN(pin)].value = val;
+    else if (state == PinState::IN) 
         val = this->getLinkedValue(pin);
-    }
+
     this->_isComputing = false;
     return val;
 }
