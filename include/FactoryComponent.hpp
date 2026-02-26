@@ -35,6 +35,7 @@ namespace ComponentF{
                 /*Advanced components*/
                 this->loadFromFile("./src/BluePrintNTS/4008.nts");
                 this->loadFromFile("./src/BluePrintNTS/4512.nts");
+                this->loadFromFile("./src/BluePrintNTS/4514.nts");
             }
             void loadFromFile(std::string path);
             std::unique_ptr<nts::IComponent> createCircuitFromeBluePrint(std::string& type, const std::string& name);
