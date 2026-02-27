@@ -6,6 +6,7 @@
 #include "False.hpp"
 #include "Gate.hpp"
 #include "C4013.hpp"
+#include "C2716.hpp"
 #include "Logger.hpp"
 
 #include <map>
@@ -36,6 +37,9 @@ ComponentF::FactoryComponent::FactoryComponent()
     };
     CompRegistry["logger"] = [](const std::string &name) {
         return std::make_unique<nts::Logger>(name);
+    };
+    CompRegistry["2716"] = [](const std::string &name) {
+        return std::make_unique<nts::C2716>(name);
     };
 }
 

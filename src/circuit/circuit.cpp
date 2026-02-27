@@ -169,5 +169,6 @@ TriState nts::Circuit::compute(size_t pin)
         val = this->getLinkedValue(pin);
 
     this->_isComputing = false;
+    Log::Logger::warning("UNDEFINED Pin");
     return val;
 }
