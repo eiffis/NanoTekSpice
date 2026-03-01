@@ -34,6 +34,8 @@ namespace nts {
             Log::Logger::debug("i: " + std::to_string(i));
             TriState bitValue = this->getLinkedValue(i);
 
+            if (bitValue == TriState::UNDEFINED)
+                return;
             if (bitValue == TriState::TRUE){
                 Log::Logger::debug("bitValue set to true");
                 c |= (1 << (i - 1));
@@ -49,7 +51,7 @@ namespace nts {
         }
     }
 
-    TriState Logger::compute(size_t pin)
+    TriState Logger::compute(__attribute_maybe_unused__ size_t pin)
     {
         return TriState::UNDEFINED;
     }
