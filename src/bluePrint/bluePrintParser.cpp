@@ -58,6 +58,8 @@ void BluePrintParser::parseChipset(const std::string& line, BluePrint& bp)
     std::string name;
 
     if (iss >> type >> name) {
+            if (iss.peek() != EOF)
+                throw std::runtime_error("Parsing error: garbage line:");
         if (bp.subComponents.find(name) != bp.subComponents.end())
             throw std::runtime_error("Parsing error: component name already declared in chipset: " + name);
         bp.subComponents[name] = type;
@@ -79,9 +81,8 @@ void BluePrintParser::parseLink(const std::string& line, BluePrint& bp)
         if (sep == std::string::npos)
             throw std::invalid_argument("Parsing error miss ':' :" + str);
         PinRef ref;
-        if (!Utils::is_integer(str.substr(sep + 1))){
+        if (!Utils::is_integer(str.substr(sep + 1)))
             throw std::runtime_error("Parsing error: pin must be an unsigned integer: " + ref.componentName);
-        }
         ref.componentName = str.substr(0, sep);
         ref.pin = std::stoul(str.substr(sep + 1));
         if (ref.componentName != "self" && subComponents.find(ref.componentName) == subComponents.end())
@@ -91,7 +92,8 @@ void BluePrintParser::parseLink(const std::string& line, BluePrint& bp)
 
     if (iss >> strFrom >> strTo) {
         Connection connect;
-        
+        if (iss.peek() != EOF)
+            throw std::runtime_error("Parsing error: garbage line:");
         try {
             connect.from = getPinRef(strFrom, bp.subComponents);
             connect.to = getPinRef(strTo, bp.subComponents);
