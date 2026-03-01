@@ -59,13 +59,13 @@ namespace nts {
     TriState C4013::compute(size_t pin)
     {
 
-        if (pin == 1)
-            return _q1;
-        if (pin == 2)
-            return _qb1;
         if (pin == 13)
-            return _q2;
+            return _q1;
         if (pin == 12)
+            return _qb1;
+        if (pin == 1)
+            return _q2;
+        if (pin == 2)
             return _qb2;
         return TriState::UNDEFINED;
     }
