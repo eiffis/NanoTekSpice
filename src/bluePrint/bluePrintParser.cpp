@@ -65,7 +65,6 @@ void BluePrintParser::parseChipset(const std::string& line, BluePrint& bp)
         if (bp.subComponents.find(name) != bp.subComponents.end())
             throw std::runtime_error("Parsing error: component name already declared in chipset: " + name);
         bp.subComponents[name] = type;
-        std::cout << "Chipset set to true: " << type << std::endl;
         this->chipsetUse = true;
         return;
     }
