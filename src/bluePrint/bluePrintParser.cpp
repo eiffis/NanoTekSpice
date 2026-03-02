@@ -34,6 +34,8 @@ bool BluePrintParser::checkState(const std::string& line)
         return true;
     }
     else if (line == ".links:"){
+        if (this->chipsetUse == false)
+            throw std::runtime_error("Parsing error: .chipsets: never use : ");
         this->actualState = ParserState::LINKS;
         return true;
     }
@@ -63,6 +65,8 @@ void BluePrintParser::parseChipset(const std::string& line, BluePrint& bp)
         if (bp.subComponents.find(name) != bp.subComponents.end())
             throw std::runtime_error("Parsing error: component name already declared in chipset: " + name);
         bp.subComponents[name] = type;
+        std::cout << "Chipset set to true: " << type << std::endl;
+        this->chipsetUse = true;
         return;
     }
     throw std::runtime_error("Parsing error: garbage line:");

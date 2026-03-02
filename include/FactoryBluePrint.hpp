@@ -50,6 +50,7 @@ class BluePrintParser {
 
     private:
         bool chipsetFind = false;
+        bool chipsetUse = false;
         ParserState actualState;
         std::map<ParserState, std::function<void(const std::string&, BluePrint&)>> ParsingByState;
 
