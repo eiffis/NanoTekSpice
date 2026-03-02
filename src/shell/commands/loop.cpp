@@ -1,16 +1,19 @@
 #include "Shell.hpp"
 #include <csignal>
 
-void signal_handler(int signal)
+sig_atomic_t stop = 1;
+
+void signal_handler(__attribute_maybe_unused__ int signal)
 {
-    exit(signal);
+    stop = 0;
 }
 
 void Shell::loop()
 {
     signal(SIGINT, signal_handler);
-    while(1) {
+    while(stop) {
         this->simulate();
         this->display();
     }
+    stop = 0;
 }
