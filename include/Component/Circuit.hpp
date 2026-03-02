@@ -17,6 +17,7 @@ namespace nts {
         void addInternalLink(size_t pin, size_t subComponentId, size_t subComponentPin){};
 
     protected:
+        int count = 0;
         std::unique_ptr<IComponent> _innerSelf;
         std::map<size_t, std::pair<IComponent *, size_t>> _internConnection;
     };

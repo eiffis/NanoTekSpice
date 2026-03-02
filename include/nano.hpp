@@ -10,6 +10,8 @@
 #include "Icomponent.hpp"
 #include "AEditable.hpp"
 
+#define INFINITE_LOOP(x) (x > 10000)
+
 namespace nts {
 
     class Nano

@@ -3,16 +3,15 @@
 
 TriState Output::compute(size_t pin)
 {
-    Log::Logger::debug("compute outp");
     if (pin > this->pinTab.size())
-        throw(std::exception());
-    if (this->_isComputing == true){
+        throw(std::runtime_error("out compute"));
+    if (INFINITE_LOOP(this->count)){
         Log::Logger::debug("output already computing");
         return TriState::UNDEFINED;
     }
-    this->_isComputing = true;
+    this->count++;
     TriState val = this->getLinkedValue(1);
-    this->_isComputing = false;
+    this->count--;
     Utils::displayTristate(val, 1);
     return val;
 }

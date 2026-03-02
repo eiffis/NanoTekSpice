@@ -148,11 +148,11 @@ TriState nts::Circuit::compute(size_t pin)
     if (state == PinState::IN) {
         return this->getLinkedValue(pin);
     }
-    if (this->_isComputing == true){
+    if (INFINITE_LOOP(this->count)){
         Log::Logger::debug("Find infinite loop");
         return TriState::UNDEFINED;
     }
-    this->_isComputing = true;
+    this->count++;
     
     TriState val = TriState::UNDEFINED;
 
@@ -168,7 +168,7 @@ TriState nts::Circuit::compute(size_t pin)
     else if (state == PinState::IN) 
         val = this->getLinkedValue(pin);
 
-    this->_isComputing = false;
+    this->count--;
     Log::Logger::warning("UNDEFINED Pin");
     return val;
 }

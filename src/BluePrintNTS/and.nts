@@ -2,15 +2,20 @@
 nor nor1
 nor nor2
 nor nor3
+buffer bout
+buffer bin1
 
 .links:
-
+self:1 nor1:1
+self:1 nor1:2
+self:2 nor2:1
+self:2 nor2:2
 nor1:3 nor3:1
 nor2:3 nor3:2
-self:1 nor1:2
-self:2 nor2:2
+nor3:3 bout:1
+bout:2 self:3
 
 .pins:
 nor1:1 IN 
 nor2:1 IN 
-nor3:3 OUT
+bout:2 OUT
