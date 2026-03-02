@@ -14,7 +14,7 @@ namespace nts {
         this->pinTab[GETPIN(12)].pinState = PinState::OUT;
     }
 
-    void C4013::simulateFlipFlop(size_t clockPin, size_t dataPin, size_t setPin, size_t resetPin, 
+   void C4013::simulateFlipFlop(size_t clockPin, size_t dataPin, size_t setPin, size_t resetPin, 
                             TriState &prevClock, TriState &q, TriState &qb) 
     {
         TriState clock = this->getLinkedValue(clockPin);
@@ -22,19 +22,19 @@ namespace nts {
         TriState set = this->getLinkedValue(setPin);
         TriState reset = this->getLinkedValue(resetPin);
 
-        if (set == TriState::TRUE && reset == TriState::FALSE) {
+        if (set == TriState::TRUE && reset == TriState::TRUE) {
+            q = TriState::TRUE;
+            qb = TriState::TRUE;
+        } 
+        else if (set == TriState::TRUE && reset != TriState::TRUE) {
             q = TriState::TRUE;
             qb = TriState::FALSE;
         } 
-        else if (set == TriState::FALSE && reset == TriState::TRUE) {
+        else if (set != TriState::TRUE && reset == TriState::TRUE) {
             q = TriState::FALSE;
             qb = TriState::TRUE;
-        } 
-        else if (set == TriState::TRUE && reset == TriState::TRUE) {
-            q = TriState::TRUE;
-            qb = TriState::TRUE;
         }
-        else if (prevClock == TriState::FALSE && clock == TriState::TRUE) {
+        else if (prevClock != TriState::TRUE && clock == TriState::TRUE) {
             if (data != TriState::UNDEFINED) {
                 q = data;
                 qb = (data == TriState::TRUE) ? TriState::FALSE : TriState::TRUE;
@@ -60,13 +60,13 @@ namespace nts {
     {
 
         if (pin == 13)
-            return _q1;
-        if (pin == 12)
-            return _qb1;
-        if (pin == 1)
             return _q2;
-        if (pin == 2)
+        if (pin == 12)
             return _qb2;
+        if (pin == 1)
+            return _q1;
+        if (pin == 2)
+            return _qb1;
         return TriState::UNDEFINED;
     }
 }
