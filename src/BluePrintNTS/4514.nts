@@ -78,12 +78,6 @@ and and15_en
 false vss
 true vdd
 .links:
-inA:1 self:10
-inB:1 self:11
-inC:1 self:12
-inD:1 self:13
-inINH:1 self:9
-inSTB:1 self:22
 inA:2 notA:1
 inB:2 notB:1
 inC:2 notC:1

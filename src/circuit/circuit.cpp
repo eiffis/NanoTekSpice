@@ -11,7 +11,7 @@ std::vector<std::unique_ptr<nts::IComponent>> ComponentF::FactoryCircuit::Create
     {
     Log::Logger::SetLogLvl(Log::Logger::NONE);
     ComponentF::FactoryComponent factoryComp;
-    Log::Logger::SetLogLvl(Log::Logger::DEBUG);
+    Log::Logger::SetLogLvl(Log::Logger::NONE);
 
     for (std::pair<std::string, std::string> SubComponentName : SubComponentsName)
         SubComponent.push_back(factoryComp.GetComponent(SubComponentName.first, SubComponentName.second));
@@ -46,7 +46,7 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
     {
     Log::Logger::SetLogLvl(Log::Logger::NONE);
     ComponentF::FactoryComponent factory;
-    Log::Logger::SetLogLvl(Log::Logger::DEBUG);
+    Log::Logger::SetLogLvl(Log::Logger::NONE);
 
     for (auto const& [compName, compType] : bp.subComponents) {
         std::unique_ptr<nts::IComponent> newComp = factory.GetComponent(compType, compName);

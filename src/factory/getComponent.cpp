@@ -61,7 +61,7 @@ std::unique_ptr<nts::IComponent> ComponentF::FactoryComponent::GetComponent(std:
         ComponentF::FactoryCircuit FactoryC;
         
         std::unique_ptr<nts::IComponent> newComponent = FactoryC.createCircuitFromeBluePrint(type, name);
-        Log::Logger::SetLogLvl(Log::Logger::DEBUG);
+        Log::Logger::SetLogLvl(Log::Logger::NONE);
         Log::Logger::debug("Type: " + type + ": load sucess");
         return newComponent;
     }

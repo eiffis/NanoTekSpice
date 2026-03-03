@@ -6,7 +6,7 @@
 
 int main(int ac, char **av)
 {
-    Log::Logger::SetLogLvlStr("DEBUG");
+    Log::Logger::SetLogLvlStr("NONE");
     Log::Logger::info("Start nano");
     if (ac != 2){
         std::cerr << "./nanotekspice [file.nts]" << std::endl;
