@@ -22,14 +22,6 @@ Gate::Nor::Nor(const std::string &nameComponent) : nts::AComponent(nameComponent
     });
 }
 
-TriState Gate::Nor::GetNor(TriState input1, TriState input2) {
-    if (input1 == TriState::FALSE && input2 == TriState::FALSE)
-        return TriState::TRUE;
-    if (input1 == TriState::UNDEFINED || input2 == TriState::UNDEFINED)
-        return TriState::UNDEFINED;
-    return TriState::FALSE;
-}
-
 #include "utils.hpp"
 
 void Gate::Nor::simulate(size_t tick)
@@ -39,19 +31,39 @@ void Gate::Nor::simulate(size_t tick)
 
 TriState Gate::Nor::compute(size_t pin)
 {
-    //Log::Logger::debug("compute nor");
+    if (INFINITE_LOOP(this->count)){
+        Log::Logger::debug("Find infinite loop");
+        return TriState::UNDEFINED;
+    }
+    
+    this->count++;
+    
     if (pin == 3) {
         TriState in1 = this->getLinkedValue(1);
+        if (in1 == TriState::TRUE) {
+            this->count--;
+            return TriState::FALSE;
+        }
         TriState in2 = this->getLinkedValue(2);
 
-        if (in1 == TriState::TRUE || in2 == TriState::TRUE)
+        if (in2 == TriState::TRUE) {
+            this->count--;
             return TriState::FALSE;
-        else if (in1 == TriState::FALSE && in2 == TriState::FALSE)
+        }
+
+        this->count--;
+        if (in1 == TriState::FALSE && in2 == TriState::FALSE)
             return TriState::TRUE;
         return TriState::UNDEFINED;
     }
-    if (pin == 1 || pin == 2)
-        return this->getLinkedValue(pin);
+    
+    if (pin == 1 || pin == 2) {
+        TriState val = this->getLinkedValue(pin);
+        this->count--;
+        return val;
+    }
+        
+    this->count--;
     Log::Logger::debug("UNDEFINED NOR");
     return TriState::UNDEFINED;
 }

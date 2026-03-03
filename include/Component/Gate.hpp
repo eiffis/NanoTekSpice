@@ -10,5 +10,7 @@ namespace Gate {
             void simulate(size_t tick) override; 
             TriState compute(size_t pin) override;
             TriState GetNor(TriState input1, TriState input2);
+        private:
+            int count = 0;
     };
 }

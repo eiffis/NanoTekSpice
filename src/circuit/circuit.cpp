@@ -18,7 +18,7 @@ std::vector<std::unique_ptr<nts::IComponent>> ComponentF::FactoryCircuit::Create
     }
     catch(const std::exception& e)
     {
-        std::cerr << e.what() << '\n';
+        std::cerr << "Factory:" << e.what() << '\n';
     }
     return SubComponent;
 }
@@ -112,7 +112,7 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
     {
         std::cerr << e.what() << '\n';
         this->_innerSelf.release();
-        throw ;
+        throw std::runtime_error("Error");
     }
 }
 
