@@ -4,7 +4,7 @@
 TriState Output::compute(size_t pin)
 {
     if (pin > this->pinTab.size())
-        throw(std::runtime_error("out compute"));
+        throw(nts::Error("out compute"));
     if (INFINITE_LOOP(this->count)){
         Log::Logger::debug("output already computing");
         return TriState::UNDEFINED;

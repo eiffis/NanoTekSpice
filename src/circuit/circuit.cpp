@@ -9,9 +9,7 @@ std::vector<std::unique_ptr<nts::IComponent>> ComponentF::FactoryCircuit::Create
 
     try
     {
-    Log::Logger::SetLogLvl(Log::Logger::NONE);
     ComponentF::FactoryComponent factoryComp;
-    Log::Logger::SetLogLvl(Log::Logger::NONE);
 
     for (std::pair<std::string, std::string> SubComponentName : SubComponentsName)
         SubComponent.push_back(factoryComp.GetComponent(SubComponentName.first, SubComponentName.second));
@@ -26,7 +24,7 @@ std::vector<std::unique_ptr<nts::IComponent>> ComponentF::FactoryCircuit::Create
 std::unique_ptr<nts::IComponent> ComponentF::FactoryCircuit::createCircuitFromeBluePrint(std::string& type, const std::string& name)
 {
     if (this->bluePrintRegistry.validBluePrint(type) == false)
-        throw std::invalid_argument("No matching blue print:" + type);
+        throw nts::Error("No matching blue print:" + type);
     
     const BluePrint &bluePrint = this->bluePrintRegistry.getBlueprint(type);
     Log::Logger::info("create circuit from: " + type);
@@ -44,9 +42,7 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
 
     try
     {
-    Log::Logger::SetLogLvl(Log::Logger::NONE);
     ComponentF::FactoryComponent factory;
-    Log::Logger::SetLogLvl(Log::Logger::NONE);
 
     for (auto const& [compName, compType] : bp.subComponents) {
         std::unique_ptr<nts::IComponent> newComp = factory.GetComponent(compType, compName);
@@ -112,7 +108,7 @@ nts::Circuit::Circuit(const std::string &name, const BluePrint &bp, std::string 
     {
         std::cerr << e.what() << '\n';
         this->_innerSelf.release();
-        throw std::runtime_error("Error");
+        throw nts::Error("Error");
     }
 }
 

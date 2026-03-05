@@ -35,7 +35,7 @@ bool BluePrintParser::checkState(const std::string& line)
     }
     else if (line == ".links:"){
         if (this->chipsetUse == false)
-            throw std::runtime_error("Parsing error: .chipsets: never use : ");
+            throw nts::Error("Parsing error: .chipsets: never use : ");
         this->actualState = ParserState::LINKS;
         return true;
     }
@@ -61,14 +61,14 @@ void BluePrintParser::parseChipset(const std::string& line, BluePrint& bp)
 
     if (iss >> type >> name) {
             if (iss.peek() != EOF)
-                throw std::runtime_error("Parsing error: garbage line:");
+                throw nts::Error("Parsing error: garbage line:");
         if (bp.subComponents.find(name) != bp.subComponents.end())
-            throw std::runtime_error("Parsing error: component name already declared in chipset: " + name);
+            throw nts::Error("Parsing error: component name already declared in chipset: " + name);
         bp.subComponents[name] = type;
         this->chipsetUse = true;
         return;
     }
-    throw std::runtime_error("Parsing error: garbage line:");
+    throw nts::Error("Parsing error: garbage line:");
 }
 
 void BluePrintParser::parseLink(const std::string& line, BluePrint& bp)
@@ -82,21 +82,21 @@ void BluePrintParser::parseLink(const std::string& line, BluePrint& bp)
     auto getPinRef = [](const std::string& str, std::map<std::string, std::string>& subComponents) -> PinRef {
         size_t sep = str.find(':');
         if (sep == std::string::npos)
-            throw std::invalid_argument("Parsing error miss ':' :" + str);
+            throw nts::Error("Parsing error miss ':' :" + str);
         PinRef ref;
         if (!Utils::is_integer(str.substr(sep + 1)))
-            throw std::runtime_error("Parsing error: pin must be an unsigned integer: " + ref.componentName);
+            throw nts::Error("Parsing error: pin must be an unsigned integer: " + ref.componentName);
         ref.componentName = str.substr(0, sep);
         ref.pin = std::stoul(str.substr(sep + 1));
         if (ref.componentName != "self" && subComponents.find(ref.componentName) == subComponents.end())
-            throw std::runtime_error("Parsing error: component name not declared in chipset link: " + ref.componentName);
+            throw nts::Error("Parsing error: component name not declared in chipset link: " + ref.componentName);
         return ref;
     };
 
     if (iss >> strFrom >> strTo) {
         Connection connect;
         if (iss.peek() != EOF)
-            throw std::runtime_error("Parsing error: garbage line:");
+            throw nts::Error("Parsing error: garbage line:");
         try {
             connect.from = getPinRef(strFrom, bp.subComponents);
             connect.to = getPinRef(strTo, bp.subComponents);
@@ -105,10 +105,10 @@ void BluePrintParser::parseLink(const std::string& line, BluePrint& bp)
             Log::Logger::debug("Link add: " + strFrom + " -> " + strTo);
         }
         catch (const std::exception& e) {
-            throw std::runtime_error("Parsing error link: " + line + ": " + e.what());
+            throw nts::Error("Parsing error link: " + line + ": " + e.what());
         }
     } else {
-        throw std::runtime_error("Error parsing line: " + line);
+        throw nts::Error("Error parsing line: " + line);
     }
 }
 
@@ -124,7 +124,7 @@ void BluePrintParser::parseVisiblePin(const std::string& line, BluePrint& bp)
     if (iss >> token >> direction) {
         size_t sep = token.find(':');
         if (sep == std::string::npos)
-            throw std::runtime_error("BluePrint Parser: Invalid format");
+            throw nts::Error("BluePrint Parser: Invalid format");
 
         std::string internalName = token.substr(0, sep);
         size_t internalPin = std::stoul(token.substr(sep + 1));
@@ -135,7 +135,7 @@ void BluePrintParser::parseVisiblePin(const std::string& line, BluePrint& bp)
             if (direction == "OUT")
                 state = PinState::OUT;
             else 
-                throw std::runtime_error("BluePrint Parser: Invalid Pin State");
+                throw nts::Error("BluePrint Parser: Invalid Pin State");
 
         size_t circuitPinId = bp.ExposePin.size() + 1;
         bp.ExposePin.push_back(std::make_pair(circuitPinId, state));
@@ -157,7 +157,7 @@ void BluePrintParser::parseVisiblePin(const std::string& line, BluePrint& bp)
         Log::Logger::debug("Exposed Pin added: " + std::to_string(circuitPinId) + " (" + direction + ") linked with " + token);
     } 
     else
-        throw std::runtime_error("BluePrint Parser: Invalid syntax for .pins: " + line);
+        throw nts::Error("BluePrint Parser: Invalid syntax for .pins: " + line);
 }
 
 void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &bluePrintRegistry)
@@ -165,13 +165,13 @@ void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &blue
     int countLine(0);
 
     if (!path.ends_with(".nts"))
-        throw std::runtime_error("Blue Print Parser: extension don't match with .nts :" + path);
+        throw nts::Error("Blue Print Parser: extension don't match with .nts :" + path);
     if (!fileExists(path))
-        throw std::runtime_error("Blue Print Parser: File didn't exist :" + path);
+        throw nts::Error("Blue Print Parser: File didn't exist :" + path);
     
     std::ifstream file(path);
     if (!file.is_open()) 
-        throw std::runtime_error("Blue Print Parser: Could not open file :" + path);
+        throw nts::Error("Blue Print Parser: Could not open file :" + path);
     
     BluePrint bluePrint;
     bluePrint.type = std::filesystem::path(path).stem().string();
@@ -195,11 +195,11 @@ void BluePrintParser::parseFile(const std::string &path, BluePrintRegistry &blue
                 this->ParsingByState[this->actualState](line, bluePrint);
         }
         catch (const std::exception &e) {
-            throw std::runtime_error(path + ":" + std::to_string(countLine) + ": " + e.what());
+            throw nts::Error(path + ":" + std::to_string(countLine) + ": " + e.what());
         }
     }
     if (this->chipsetFind == false)
-        throw std::runtime_error("BluePrint Parser: Invalid syntax no .chipsets");
+        throw nts::Error("BluePrint Parser: Invalid syntax no .chipsets");
     Log::Logger::info("Load blue print of type: " + bluePrint.type);
     bluePrintRegistry.addBlueprint(bluePrint.type, bluePrint);
 }

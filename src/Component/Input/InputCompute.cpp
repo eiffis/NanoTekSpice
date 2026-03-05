@@ -4,6 +4,6 @@
 TriState Input::compute(size_t pin)
 {
     if (pin > this->pinTab.size())
-        throw(std::runtime_error("Input compute"));
+        throw(nts::Error("Input compute"));
     return this->pinTab[GETPIN(pin)].value;
 }

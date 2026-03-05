@@ -57,18 +57,15 @@ std::unique_ptr<nts::IComponent> ComponentF::FactoryComponent::GetComponent(std:
     }
     try
     {
-        Log::Logger::SetLogLvl(Log::Logger::NONE);
         ComponentF::FactoryCircuit FactoryC;
-        
         std::unique_ptr<nts::IComponent> newComponent = FactoryC.createCircuitFromeBluePrint(type, name);
-        Log::Logger::SetLogLvl(Log::Logger::NONE);
         Log::Logger::debug("Type: " + type + ": load sucess");
         return newComponent;
     }
     catch(const std::exception& e)
     {
         std::cerr << e.what() << std::endl;
-        throw std::runtime_error("Invalid type: " + type);
+        throw nts::Error("Invalid type: " + type);
     }
-    throw std::runtime_error("Invalid type: " + type);
+    throw nts::Error("Invalid type: " + type);
 }
