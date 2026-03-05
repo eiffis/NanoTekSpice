@@ -12,9 +12,6 @@ namespace nts {
 
         void simulate(size_t tick) override;
         TriState compute(size_t pin) override;
-        size_t addSubComponent(std::unique_ptr<IComponent> component){};
-
-        void addInternalLink(size_t pin, size_t subComponentId, size_t subComponentPin){};
 
     protected:
         int count = 0;
