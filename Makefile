@@ -2,7 +2,7 @@ TARGET = nanotekspice
 
 CXX = clang++
 TXX = g++
-CXXFLAGS = -Wall -Wextra -std=c++20 -g
+CXXFLAGS = -Wall -Wextra -std=c++20
 
 INC = -I include
 INC += -I include/Component
