@@ -53,7 +53,6 @@ SRC += src/Component/True/TrueSimulate.cpp
 ## Component Advanced
 SRC += src/Component/advanced/C4013.cpp
 SRC += src/Component/advanced/C2716.cpp
-SRC += src/Component/advanced/C4040.cpp
 SRC += src/Component/advanced/logger.cpp
 
 ##Factory

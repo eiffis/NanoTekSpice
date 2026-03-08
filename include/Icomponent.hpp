@@ -47,7 +47,7 @@ namespace nts {
         PinState pinState;
         TriState value = TriState::UNDEFINED;
         
-        std::pair<std::optional<std::reference_wrapper<std::unique_ptr<IComponent>>>, size_t> ExternConnection;
+        std::pair<std::optional<std::reference_wrapper<std::unique_ptr<IComponent>>>, size_t> ExternConnection = {std::nullopt, 0};
     } pin_t;
 
     class AComponent : public IComponent {

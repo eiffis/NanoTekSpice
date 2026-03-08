@@ -26,11 +26,13 @@ Gate::Nor::Nor(const std::string &nameComponent) : nts::AComponent(nameComponent
 
 void Gate::Nor::simulate(size_t tick)
 {
+    //std::cerr << "Simulate Nor:1" << std::endl;
     this->_lastTick = tick; 
 }
 
 TriState Gate::Nor::compute(size_t pin)
 {
+    //std::cerr << "Compute Nor:1 attemp:" << this->count << std::endl;
     if (INFINITE_LOOP(this->count)){
         Log::Logger::debug("Find infinite loop");
         return TriState::UNDEFINED;

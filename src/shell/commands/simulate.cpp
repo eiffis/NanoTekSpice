@@ -5,8 +5,12 @@ void Shell::simulate()
 {
     nts::IComponent &component = _system.getComponent();
 
+    //std::cerr << "Simulate Shell" << std::endl;
+
     _system.incrementTick();
     component.simulate(_system.getTick());
+
+    //std::cerr << "Simulate Shell2" << std::endl;
 
     auto &subComponents = component.getSubComponent();
 
